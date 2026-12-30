@@ -18,3 +18,5 @@ self.addEventListener('message',e=>e.waitUntil((async()=>{
  send()
  await Promise.all(Array.from({length:4},async()=>{while(missing.length&&!error){let u=missing.shift();try{await c.add(u);n++;send()}catch{error=true}}}));send()
 })()))
+
+// Physiology · section reader and illustrated plates v2
