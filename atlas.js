@@ -45,10 +45,13 @@ function illustration(c){
  return '<div class="courseArt" aria-hidden="true"><svg class="draft" viewBox="0 0 380 380" fill="none" stroke="currentColor" stroke-width="1"><circle cx="202" cy="190" r="147" opacity=".65"/><circle cx="202" cy="190" r="154" stroke-dasharray="1 6"/><path d="M202 17V363M42 190H362" stroke-dasharray="3 5" opacity=".36"/>'+shapes+'</svg><img alt="" src="img/'+c.cover+'.webp"></div>'
 }
 function card(c,i,practice){
- let data=bank[c.id], n=data.filter(x=>x.kind!=='名词解释').length, marked=count(data,'again');
- let known=count(data,'good'), has=last[c.id]&&data.some(t=>t.id===last[c.id]);
- return '<article class="course '+c.id+'" style="'+tint(c)+'">'+illustration(c)+'<div class="kicker"><b>'+two(i+1)+'</b><i></i>'+c.en+'</div><h2>'+c.title+'</h2><p>'+(practice?data.length+' 题（含变式）· 8 种题型':c.desc)+'</p>'+
- (practice?'<div class="progressLine"><progress max="'+data.length+'" value="'+(known+marked)+'"></progress><small>已练 '+(known+marked)+' / '+data.length+'</small></div>':'')+
+ const data=practice?bank[c.id]:[];
+ const marked=practice?count(data,'again'):0,known=practice?count(data,'good'):0;
+ const has=practice&&last[c.id]&&data.some(t=>t.id===last[c.id]);
+ return '<article class="course '+c.id+'" style="'+tint(c)+'">'+illustration(c)+
+ (practice?'<div class="kicker"><b>'+two(i+1)+'</b><i></i>'+c.en+'</div>':'')+
+ '<h2>'+c.title+'</h2>'+
+ (practice?'<p>'+data.length+' 题（含变式）· 8 种题型</p><div class="progressLine"><progress max="'+data.length+'" value="'+(known+marked)+'"></progress><small>已练 '+(known+marked)+' / '+data.length+'</small></div>':'')+
  '<div class="courseActions"><a class="stretch press" href="'+(practice?'#'+c.id:c.url)+'">'+(practice?(has?'继续练习':'开始练习'):'进入课程')+icon('arrow',17)+'</a>'+
  (practice?'<a class="secondary" href="#'+c.id+'/again">需重练 '+marked+'</a>':'<a class="secondary" href="'+c.extra[1]+'">'+c.extra[0]+icon('up',14)+'</a>')+'</div></article>'
 }
@@ -57,7 +60,7 @@ function shelf(practice=false){
  let current=courses.filter(c=>!practice||bank[c.id].length);
  main.innerHTML='<div class="headline"><h1>'+(practice?'习题中心':'课程总览')+'</h1>'+(practice?'<a class="inline" href="./">'+icon('back')+'返回首页</a>':searchBox)+'</div><div class="grid">'+current.map((c,i)=>card(c,i,practice)).join('')+
  (practice?'</div><div class="note">'+icon('book',20)+'<span>首次复习可筛选“基础与首轮”，再用“考点变式”巩固。同一组知识点会从不同角度提问。进度只存在本机浏览器中。</span></div>':
- '<article class="course practiceTile" style="--color:#3d547f;--ink:#203756"><div class="courseArt"><img src="img/book.webp" alt=""></div><div class="kicker"><b>'+two(current.length+1)+'</b><i></i>Practice</div><h2>习题中心</h2><p>按章练习，逐题查看解析</p><div class="courseActions"><a class="previewLink stretch press" href="practice.html">选择科目'+icon("arrow",17)+'</a></div></article></div>');
+ '<article class="course practiceTile" style="--color:#3d547f;--ink:#203756"><div class="courseArt"><img src="img/book.webp" alt=""></div><h2>习题中心</h2><div class="courseActions"><a class="previewLink stretch press" href="practice.html">选择科目'+icon("arrow",17)+'</a></div></article></div>');
  if(!practice)searchInit();
 }
 function searchInit(){

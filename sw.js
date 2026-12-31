@@ -1,4 +1,4 @@
-const VERSION='metabolic-atlas-9034e6918474',root=self.registration.scope
+const VERSION='metabolic-atlas-66b241e551c2',root=self.registration.scope
 const core=['practice-bank.js','biochem-notes.html','search.html','lessons.js','search.js','refs.css','index.html','cell.html','connections.html','reader.js','reader.css','img/cell.webp','bridge.js','biochemistry.html','network.html','gallery.html','physiology.html','practice.html','courses.js','directory.js','questions.js','atlas.js','atlas.css','manifest.webmanifest','icon180.png','icon192.png','icon512.png','cards.js','stanford.svg','img/anatomy-ant.webp','img/dna.webp','img/heart.webp','img/book.webp']
 const plates=Object.entries({G:15,L:15,A:15,O:8,N:11,M:5,H:9,F:12}).flatMap(([k,n])=>Array.from({length:n},(_,i)=>'img/'+k+String(i+1).padStart(2,'0')+'.webp'))
 const urls=core.concat(plates).map(t=>root+t)

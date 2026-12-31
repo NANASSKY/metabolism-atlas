@@ -237,3 +237,8 @@ textarea::placeholder{font-size:14px}
 #paper,.opt,.ask,.catalog{overflow-wrap:anywhere}
 @media(max-width:770px){.workspace,.choices{grid-template-columns:minmax(0,1fr)}.practiceMenu button{flex-shrink:0}.practiceMenu span.type{white-space:nowrap}.questionFoot{flex-wrap:wrap}}
 
+
+body[data-view=home] .course{justify-content:center;gap:clamp(24px,2.6vw,36px);min-height:clamp(210px,18.2vw,268px)}
+body[data-view=home] .course h2{margin:0}
+body[data-view=home] .courseActions{margin:0;padding-top:0}
+@media(max-width:770px){body[data-view=home] .course{min-height:clamp(148px,40vw,210px);gap:clamp(18px,5.4vw,26px)}}
