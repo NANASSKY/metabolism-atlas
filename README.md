@@ -1,6 +1,6 @@
 # 生物化学与生理学互动图谱
 
-**[打开代谢总图](https://nanassky.github.io/metabolism-atlas/)　·　[中文反应地图](https://nanassky.github.io/metabolism-atlas/network.html)　·　[人体生理学地图](https://nanassky.github.io/metabolism-atlas/physiology.html)　·　[90 幅高清图解](https://nanassky.github.io/metabolism-atlas/gallery.html)**
+**[代谢总图](https://nanassky.github.io/metabolism-atlas/) · [中文反应地图](https://nanassky.github.io/metabolism-atlas/network.html) · [生理学地图](https://nanassky.github.io/metabolism-atlas/physiology.html) · [90 幅图解](https://nanassky.github.io/metabolism-atlas/gallery.html)**
 
 这是一套给医学生用的中文复习图谱。复习生化时，可以沿着箭头追踪一个分子的去向，点开每一步看哪种酶参与了反应。复习生理时，可以从一个器官出发，顺着调节过程理解它怎样与其他器官配合。
 
