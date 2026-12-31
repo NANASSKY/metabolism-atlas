@@ -17,12 +17,13 @@ function data(){
  let s=u.startsWith('cell')?'cell':u.startsWith('phys')||u.startsWith('gallery.html#F')?'phys':'bio';
  let k=/章节|精讲/.test(b)?'讲解':'图解';
  
- let m=u.match(/#(?:map|sec|m)?(\d+)/);
+ let m=u.match(/#(?:map|guide|sec|m)?(\d+)/);
  let label=names[s]+(m&&s!='bio'?' · 第 '+m[1]+' 章':'')+' · '+b;
  add(a,label,s,k,u,d,b==='代谢总图'?0:2)
  }
  for(let c of courses){
- add(c.title,'课程',c.id,'讲解',c.url,c.en);
+ add(c.title,'课程目录',c.id,'讲解',c.url,c.en+' 章节目录');
+ add(c.map[0],c.title+' · 地图',c.id,'图解',c.map[1],c.title+' 地图 图谱');
  add(c.title+'习题','习题中心',c.id,'习题','practice.html#'+c.id,'题库 练习 自测');
  for(let q of bank[c.id]){if(q.meta?.v)continue;
  let caption=names[c.id]+' · '+number(c,q.ch)+' '+questions[c.id][q.ch].title+' · '+q.kind;

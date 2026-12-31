@@ -10,7 +10,7 @@ let timer;
 function toast(s){clearTimeout(timer);hint.textContent=s;hint.hidden=false;timer=setTimeout(()=>hint.hidden=true,2300)}
 function pop(s){$('explain').innerHTML=s;if(!dialog.open)dialog.showModal()}
 dialog.addEventListener('click',e=>{if(e.target===dialog){let r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-$('help').onclick=()=>pop('<h2>使用说明</h2><h3>课程与图谱</h3><p>点生物化学卡片进入英文代谢总图，点酶名看中文笔记。也可直接打开<a href="network.html">中文反应图</a>。在<a href="physiology.html">生理学地图</a>中点器官或章节，再沿机制逐步阅读。点<a href="cell.html">细胞剖面</a>查细胞器，在<a href="search.html">知识搜索</a>里查找讲解、图解和习题。讲解下方的书名和章节可直达另一本书的相关内容。</p><h3>习题与进度</h3><p>进入<a href="practice.html">习题中心</a>选择科目，按章节和题型筛选。“基础与首轮”含基础题及每组核心辨析，切换到“考点变式”可从其他角度复习同组知识。选择题提交后自动判分，X 型少选、多选或误选均计入需重练。主观题作答后展开参考答案，自评为“已掌握”或“需重练”。输入的答案只供当次对照，标记和进度仅存在本机浏览器中。</p><h3>资料说明</h3><p>本站供学习与自测，练习题不代表考试原题。封面为 AI 辅助绘制的示意插画。底图来源、教材及反馈方式见<a href="https://github.com/NANASSKY/metabolism-atlas#readme-ov-file" target="_blank" rel="noopener">项目介绍</a>。</p>');
+$('help').onclick=()=>pop('<h2>使用说明</h2><h3>课程与图谱</h3><p>选择课程后，先在目录中选章阅读。每科的地图都列在目录最后。打开代谢总图后，点酶名可查看中文笔记，也可切换到中文反应图。在<a href="search.html">知识搜索</a>里查找讲解、图解和习题。讲解下方的书名和章节可直达另一本书的相关内容。</p><h3>习题与进度</h3><p>进入<a href="practice.html">习题中心</a>选择科目，按章节和题型筛选。“基础与首轮”含基础题及每组核心辨析，切换到“考点变式”可从其他角度复习同组知识。选择题提交后自动判分，X 型少选、多选或误选均计入需重练。主观题作答后展开参考答案，自评为“已掌握”或“需重练”。输入的答案只供当次对照，标记和进度仅存在本机浏览器中。</p><h3>资料说明</h3><p>本站供学习与自测，练习题不代表考试原题。封面为 AI 辅助绘制的示意插画。底图来源、教材及反馈方式见<a href="https://github.com/NANASSKY/metabolism-atlas#readme-ov-file" target="_blank" rel="noopener">项目介绍</a>。</p>');
 let worker,cacheState='正在检查本机缓存…',downloading=false,ready=false;
 function offlineState(text){
  cacheState=text;
@@ -53,7 +53,7 @@ function card(c,i,practice){
  '<h2>'+c.title+'</h2>'+
  (practice?'<p>'+data.length+' 题（含变式）· 8 种题型</p><div class="progressLine"><progress max="'+data.length+'" value="'+(known+marked)+'"></progress><small>已练 '+(known+marked)+' / '+data.length+'</small></div>':'')+
  '<div class="courseActions"><a class="stretch press" href="'+(practice?'#'+c.id:c.url)+'">'+(practice?(has?'继续练习':'开始练习'):'进入课程')+icon('arrow',17)+'</a>'+
- (practice?'<a class="secondary" href="#'+c.id+'/again">需重练 '+marked+'</a>':'<a class="secondary" href="'+c.extra[1]+'">'+c.extra[0]+icon('up',14)+'</a>')+'</div></article>'
+ (practice?'<a class="secondary" href="#'+c.id+'/again">需重练 '+marked+'</a>':'')+'</div></article>'
 }
 const searchBox='<div class="search"><label>'+icon('search',21)+'<input type="search" id="search" aria-label="搜索课程和习题" placeholder="搜知识、图解或习题" autocomplete="off" aria-controls="matches" aria-expanded="false"><kbd>/</kbd></label><div id="matches" hidden></div></div>';
 function shelf(practice=false){
@@ -145,7 +145,7 @@ function showQuestion(i,scroll=true){
  const mc=q.mc,multi=q.kind==='X 型',letters='ABCD';
  const chap=q.ch===0&&c.id==='bio'?unit.title:number(c,q.ch)+'　'+unit.title;
  if(c.id==='bio'){document.querySelector('.drill>.subhead .secondary').href='biochem-notes.html#'+q.ch}else if(c.id==='cell'||c.id==='phys'){
- let back=document.querySelector('.drill>.subhead .secondary');back.href=c.url+'#'+(c.id==='phys'?'map':'')+(q.ch+1)
+ let back=document.querySelector('.drill>.subhead .secondary');back.href=(c.id==='phys'?'physiology.html#guide':c.url+'#')+(q.ch+1)
  }
  unlocked=false;last[c.id]=q.id;set('last.v1',last);syncQuestionURL(q.id);
  $('paper').innerHTML='<div class="practiceMenu"><span class="type">'+q.kind+(q.meta?.v?' · 变式':'')+'</span><span>'+esc(chap)+'</span><button id="pick" '+(n<2?'disabled':'')+'>'+icon('shuffle',16)+'随机一题</button></div>'+

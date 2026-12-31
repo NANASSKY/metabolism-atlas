@@ -18,6 +18,8 @@
 
 ## 按复习需要选入口
 
+从首页打开[生物化学](https://nanassky.github.io/metabolism-atlas/biochem-notes.html)、[生理学](https://nanassky.github.io/metabolism-atlas/physiology-notes.html)或[医学细胞生物学](https://nanassky.github.io/metabolism-atlas/cell.html)，即可按教材顺序选章。每本书的地图都列在目录最后，与章节同级。
+
 | 想做什么 | 从这里开始 |
 | --- | --- |
 | 查英文反应名，对照中文讲解 | [代谢总图](https://nanassky.github.io/metabolism-atlas/biochemistry.html)保留英文原图，可搜索酶、代谢物或图号。点图中的名称查看相关笔记。 |
@@ -27,7 +29,7 @@
 
 ## 细胞结构与知识搜索
 
-[细胞结构图](https://nanassky.github.io/metabolism-atlas/cell.html)可以点选细胞器，进入相应章节。按《医学细胞生物学》的 18 章组织导读、机制和核心概念，标注 *Molecular Biology of the Cell* 第 7 版的对应章节。插图用作学习示意。
+[细胞结构图](https://nanassky.github.io/metabolism-atlas/cell.html#map)可以点选细胞器，进入相应章节。按《医学细胞生物学》的 18 章组织导读、机制和核心概念，标注 *Molecular Biology of the Cell* 第 7 版的对应章节。插图用作学习示意。
 
 [知识搜索](https://nanassky.github.io/metabolism-atlas/search.html?q=ADH)支持中文名称、常用英文缩写、多个关键词和学科筛选。可以只看讲解、图解或习题。复习时，点击具体知识点下的书名和章节，就能切到另一门课的相关段落。例如从[糖原合成](https://nanassky.github.io/metabolism-atlas/biochem-notes.html#7-tb0)跳转到[胰岛素分泌](https://nanassky.github.io/metabolism-atlas/physiology.html#kptp0)与[GLUT4 转位](https://nanassky.github.io/metabolism-atlas/cell.html#12-tc0)。
 
