@@ -57,7 +57,7 @@ function shelf(practice=false){
  let current=courses.filter(c=>!practice||bank[c.id].length);
  main.innerHTML='<div class="headline"><h1>'+(practice?'习题中心':'课程总览')+'</h1>'+(practice?'<a class="inline" href="./">'+icon('back')+'返回首页</a>':searchBox)+'</div><div class="grid">'+current.map((c,i)=>card(c,i,practice)).join('')+
  (practice?'</div><div class="note">'+icon('book',20)+'<span>首次复习可筛选“基础与首轮”，再用“考点变式”巩固。同一组知识点会从不同角度提问。进度只存在本机浏览器中。</span></div>':
- '<article class="course practiceTile" style="--color:#3d547f;--ink:#203756"><div class="courseArt"><img src="img/book.webp" alt=""></div><div class="kicker"><b>'+two(current.length+1)+'</b><i></i>Practice</div><h2>习题中心</h2><p>'+Object.values(bank).flat().length+' 题（含变式）· 8 种题型</p><div class="courseActions"><a class="previewLink stretch press" href="practice.html">选择科目'+icon("arrow",17)+'</a></div></article></div>');
+ '<article class="course practiceTile" style="--color:#3d547f;--ink:#203756"><div class="courseArt"><img src="img/book.webp" alt=""></div><div class="kicker"><b>'+two(current.length+1)+'</b><i></i>Practice</div><h2>习题中心</h2><p>按章练习，逐题查看解析</p><div class="courseActions"><a class="previewLink stretch press" href="practice.html">选择科目'+icon("arrow",17)+'</a></div></article></div>');
  if(!practice)searchInit();
 }
 function searchInit(){
