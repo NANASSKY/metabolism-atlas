@@ -1,60 +1,80 @@
 (()=>{
-const rows=`胰岛素,GLUT4,葡萄糖转运体 4,胰岛 β,胰岛素受体,糖原合酶,insulin|1|11.6|12|吃完一餐饭，肌细胞怎样把血糖存下来？|葡萄糖经磷酸化等步骤形成 UDP-葡萄糖，糖原合酶把葡萄糖残基接到糖原链上。|餐后胰岛 β 细胞摄糖、代谢加快，ATP 与 ADP 的比值升高。ATP 敏感性钾通道关闭，膜去极化，钙内流触发胰岛素释放。|胰岛素受体经 PI3K–Akt 信号促进 GLUT4 囊泡转位，肌细胞表面转运能力提高。
-葡萄糖,糖酵解,钠糖,糖吸收|7|6.5|4|一分子葡萄糖如何从肠腔进入细胞并参与供能？|葡萄糖先被磷酸化，糖酵解产生丙酮酸和 ATP。|小肠上皮在顶端用钠梯度摄糖，在基底侧经载体把糖送入组织液。|载体的膜定位和离子梯度共同决定净转运方向。
-乳酸,无氧,乳酸循环|12|7.0|6|肌肉产生的乳酸还可以到哪里去？|乳酸进入肝可经糖异生转回葡萄糖，代价由肝承担。|运动时 ATP 需求增加，糖酵解与有氧供能共同支持肌肉做功。|有氧能力较强的细胞能将乳酸转成丙酮酸，再由线粒体继续氧化。
-ATP,三磷酸腺苷,氧化磷酸化,呼吸链,质子梯度|18|2.5|6|缺氧时为什么肌肉收缩和舒张都会受影响？|氧接受呼吸链末端电子，质子梯度驱动 ATP 合成。|横桥解离和肌质网钙泵回收钙都需要 ATP。|线粒体内膜提供偶联屏障，缺氧使质子泵难以维持梯度。
-钙离子,Ca²⁺,Ca2+,钙内流,肌质网,钙信号|92|2.5|12|为什么短暂的钙升高能转成收缩或分泌？|三磷酸肌醇可使内质网释放钙，迅速改变胞质游离钙。|骨骼肌的钙与肌钙蛋白 C 结合，解除细肌丝对横桥的限制。|钙与不同靶蛋白结合，可分别调节胞吐、骨架和酶活性。
-环磷酸腺苷,cAMP,环核苷酸,第二信使,G 蛋白偶联受体,GPCR,腺苷酸环化酶|91|8.5|12|同一个第二信使如何改变尿量？|腺苷酸环化酶把 ATP 转为 cAMP，磷酸二酯酶终止信号。|血管升压素经 V₂ 受体使集合管水通透性增加，水重吸收增多。|受体和蛋白激酶把信号传给运输囊泡，水通道在顶端膜增多。
-胆固醇,低密度脂蛋白,LDL,胆汁酸|36|6.4|4|肝细胞怎样收取胆固醇，再帮助脂肪吸收？|胆固醇可转化为胆汁酸，肝是合成和清除的重要器官。|胆盐形成混合微胶粒，使脂质消化产物抵达小肠刷状缘。|肝细胞经受体介导内吞摄取 LDL，内体帮助受体回收。
-脂肪酸,脂肪动员,生酮,β 氧化|25|7.0|6|空腹时脂肪怎样变成可利用的能量？|脂肪酸 β 氧化形成乙酰辅酶 A、NADH 等。肝还可将乙酰基转为酮体。|脂肪氧化比例增加时，稳态呼吸商通常降低。|长链脂酰基依靠肉碱系统进入基质，氧化产生的电子转入内膜呼吸链。
-血红蛋白,红细胞,携氧,血红素,氧解离,HbA,二磷酸甘油酸|70|5.4|15|成熟红细胞如何为携氧功能让出空间？|红系前体内，血红素合成在胞质和线粒体之间分步进行。|氧分压、pH 及 2,3-二磷酸甘油酸共同影响血红蛋白释氧。|红细胞成熟时大量合成血红蛋白，随后排核并清除线粒体，依赖糖酵解供能。
-二氧化碳,CO₂,CO2,碳酸氢,酸碱,氯转移|78|5.5|4|组织产生的二氧化碳怎样随血到达肺？|二氧化碳与水可逆生成碳酸并解离，构成重要缓冲对。|组织侧多以碳酸氢根形式运走，肺内反应逆转并呼出二氧化碳。|红细胞膜阴离子交换蛋白使氯离子和碳酸氢根反向交换，维持电中性。
-谷氨酰胺,血氨,肾排酸,铵离子,尿素循环|39|8.3|6|同一种运氮分子如何帮助肾排酸？|谷氨酸固定氨形成谷氨酰胺，承担组织间氮转运。|酸负荷增加时，近端小管增加产铵和排铵，并补充碳酸氢盐。|肾小管细胞线粒体中的谷氨酰胺酶参与产铵，连接氨基酸代谢和能量代谢。
-一氧化氮,血管舒张,环磷酸鸟苷,cGMP|42|4.7|12|内皮细胞如何让邻近的平滑肌舒张？|一氧化氮合酶以精氨酸为底物，生成一氧化氮和瓜氨酸。|一氧化氮使局部小动脉舒张，血管阻力下降。|气体分子扩散到邻近平滑肌，激活可溶性鸟苷酸环化酶，增加 cGMP。
-糖蛋白,糖链,高尔基,内质网,分泌蛋白|77|6.3|5|胰腺腺泡细胞如何把消化酶送到细胞外？|部分新生蛋白通过糖基化帮助折叠和分选。|缩胆囊素和迷走神经信号促进腺泡细胞释放消化酶。|粗面内质网合成、折叠蛋白，高尔基体加工、分选，分泌颗粒经胞吐释放。
-胶原,细胞外基质,弹性蛋白,纤维化|74|5.1|11|肺纤维化为什么使同样的一口气吸得更费力？|胶原三螺旋及分子间交联赋予组织抗拉强度。|肺顺应性下降，相同容积变化所需跨肺压更大。|基质沉积改变组织硬度，整合素把力学环境变化传至细胞骨架。
-肌动蛋白,肌球蛋白,横桥,微丝,细胞骨架|43|2.5|7|收缩和移动为何都离不开 ATP？|磷酸肌酸能迅速向 ADP 提供磷酸基，缓冲短时 ATP 消耗。|肌球蛋白结合 ATP 后从肌动蛋白解离，水解 ATP 后进入待发力状态。|相同的骨架与马达组合还可驱动迁移时胞体回缩、胞质分裂时收缩环收紧。
-儿茶酚胺,去甲肾上腺素,肾上腺素,交感|49|10.6|5|交感神经怎样把一个电信号变成递质信号？|酪氨酸经多巴、多巴胺等中间物形成去甲肾上腺素。|许多交感节后纤维释放去甲肾上腺素，效应取决于靶器官的受体。|递质进入囊泡，钙内流促使囊泡膜与突触前膜融合。
-谷氨酸,GABA,突触,递质|52|10.1|12|递质为何能改变神经元下一次放电的机会？|谷氨酸经依赖磷酸吡哆醛的脱羧反应生成 γ-氨基丁酸。|成熟神经元中抑制性输入可使膜超极化或降低输入电阻。|受体决定开放何种通道，离子梯度决定电流方向及作用强度。
-活性氧,过氧化,氧化应激,谷胱甘肽,铁死亡|22|3.1|16|为什么抗氧化系统受损会危及细胞膜？|NADPH 帮助再生还原型谷胱甘肽，维持过氧化物清除能力。|红细胞依赖完整且可变形的膜通过微循环，受损后寿命可缩短。|在有核细胞中，含铁环境下膜磷脂过氧化失控可触发铁死亡。红细胞氧化性溶血有其独立机制。
-维生素 D,骨化三醇,血钙,甲状旁腺,钙磷|79|11.4|12|肾脏如何参与肠道钙吸收的调节？|维生素 D 经肝和肾的两次羟化形成骨化三醇。|甲状旁腺激素促进肾内活化，骨化三醇增加肠钙吸收。|活性维生素 D 进入细胞后与核受体结合，调节钙转运蛋白的表达。
-叶酸,胸苷酸,巨幼细胞,一碳单位|66|3.1|13|为什么叶酸不足首先影响快速更新的组织？|四氢叶酸衍生物为嘌呤和胸苷酸合成转移一碳单位。|红系前体分裂旺盛，核成熟障碍可形成巨幼细胞性贫血。|核苷酸供应限制 S 期复制，细胞生长与细胞核成熟失去同步。
-染色质,DNA 甲基化,细胞分化,表观遗传|81|13.0|15|遗传物质相近，为什么细胞会走向不同命运？|DNA 甲基化可改变调控蛋白的结合及局部染色质状态。|发育过程中各组织按特定时间和顺序获得专门功能。|转录网络与染色质状态相互维持，使分化特征可在子代延续。
-细胞连接,紧密连接,肠屏障,刷状缘|0|6.6|10|肠腔有大量消化产物，怎样保证吸收有方向？|大分子营养物先消化为可供吸收的较小分子。|黏膜屏障使肠腔内容物与内环境分隔，选择性允许营养物通过。|紧密连接限制旁路通量，并有助维持上皮顶端与基底侧的蛋白分布。
-心肌,间隙连接,电耦联|14|4.3|10|为什么心室肌既需要持续供能又需要细胞间连接？|三羧酸循环为呼吸链提供还原当量，支持持续有氧供能。|有序兴奋传播使心室肌协同收缩，提高射血效率。|闰盘内的间隙连接允许局部电流跨细胞传递，桥粒等结构承受张力。
-转录,蛋白质合成,核糖体,翻译,信使 RNA,基因表达,可变剪接|87|11.0|9|为什么某些激素的作用起效慢、维持久？|核糖体以信使 RNA 为模板合成新的功能蛋白。|部分脂溶性激素通过改变靶细胞基因表达调节功能。|靶基因转录、RNA 加工和蛋白合成需要时间，新蛋白的寿命影响作用持续时间。
-组胺,H₂,胃酸,壁细胞|51|6.1|5|胃黏膜内的局部信号，怎样让壁细胞向胃腔泌酸？|组氨酸脱羧可生成组胺，反应需要磷酸吡哆醛。|胃黏膜的肠嗜铬样细胞释放组胺，作用于邻近壁细胞的 H₂ 受体，促进泌酸。|cAMP 信号促使含质子泵的膜囊与分泌小管膜融合，工作膜表面的质子泵增加。
-水通道,抗利尿激素,血管升压素,AQP2|91|8.5|4|喝水少的时候，集合管如何留住水？|受体激活 Gs 蛋白，促进腺苷酸环化酶生成 cAMP，进而激活蛋白激酶 A。|血浆渗透压升高可刺激血管升压素释放，集合管对水的通透性随之升高。|含 AQP2 的囊泡与主细胞顶端膜融合，水在髓质渗透梯度作用下经通道离开管腔。
-糖皮质激素,皮质醇,应激|84|11.5|8|为什么糖皮质激素能改变肝细胞合成哪些酶？|RNA 聚合酶Ⅱ负责转录蛋白质编码基因，相关转录因子调节转录起始。|应激时下丘脑、垂体和肾上腺皮质共同调节皮质醇分泌，支持肝糖异生。|皮质醇与胞内受体结合，受体复合物进入细胞核，与调控序列和其他蛋白共同改变基因表达。
-受精,卵母细胞,皮质颗粒,精卵融合|92|12.2|14|精卵融合后，卵细胞怎样限制其他精子进入？|磷脂酶 C 水解膜磷脂 PIP₂，产生三磷酸肌醇，触发细胞内钙释放。|卵母细胞激活，完成减数第二次分裂，雌雄原核形成，准备进入第一次卵裂。|钙信号触发皮质颗粒胞吐，透明带性质随之改变，有助于限制多精受精。
-造血干细胞,促红细胞生成素,红系祖细胞,骨髓|70|3.1|17|组织缺氧时，为什么要等几天才看到新生红细胞增加？|红系前体必须合成血红素并与珠蛋白结合，才能积累足量血红蛋白。|低氧促进肾脏分泌促红细胞生成素，增强骨髓红细胞生成。|促红细胞生成素主要促进红系祖细胞存活与成熟，祖细胞增殖、分化和排核都需要时间。
-膜脂,磷脂,表面活性物质,肺泡|32|5.1|2|很小的肺泡为什么能在呼气末保持张开？|甘油骨架与脂肪酸等构成甘油磷脂，二棕榈酰磷脂酰胆碱是肺表面活性物质的重要成分。|肺泡Ⅱ型细胞分泌表面活性物质，降低气液界面张力，减少小肺泡萎陷的倾向。|两亲分子在气液界面定向排列，亲水头朝向液体，疏水尾朝向气体。此处形成的是界面单分子层。
-酮体,乙酰乙酸,饥饿,β-羟丁酸|28|7.0|6|长期饥饿时，脑和红细胞为什么不能用同一种备用燃料？|肝外组织可把乙酰乙酸转回乙酰乙酰辅酶 A，再裂解成两个乙酰辅酶 A。|饥饿延长时脑利用酮体增加，可节约葡萄糖，成熟红细胞仍需依靠葡萄糖供能。|利用酮体供能需要线粒体内的酶系。成熟红细胞没有线粒体，无法完成这条途径。
-视网膜,暗适应,视杆细胞,光感受器|91|9.1|12|光照为什么能让视杆细胞发生超极化？|磷酸二酯酶把 cGMP 水解为 GMP，细胞内 cGMP 浓度降低。|视杆细胞参与暗视觉，受光后膜电位向更负的方向变化，释放的谷氨酸减少。|光激活视紫红质及下游 G 蛋白。cGMP 减少使外段部分阳离子通道关闭，内向电流随之减小。`.split('\n').map((r,i)=>{let [tags,b,p,c,title,...notes]=r.split('|');return {i,tags:tags.split(','),b,p,c,title,notes}});
-window.relations=rows;
-window.findRelations=(t)=>rows.map(r=>[r,Math.max(0,...r.tags.map(k=>t.toLowerCase().includes(k.toLowerCase())?k.length:0))]).filter(s=>s[1]).sort((a,b)=>b[1]-a[1]).map(s=>s[0]);
-window.studyLinks=(mount,t,course,fixed=[])=>{
- const relevant=[...new Set([...fixed,...window.findRelations(t)])].slice(0,4);
- let html='<a href="connections.html"  style="font-weight:650">跨科串联 ↗</a>'+relevant.map(r=>'<a href="connections.html#t'+r.i+'">'+r.tags[0]+' ↗</a>').join('');
- let term=t.match(/请解释「([^」]+)」/);
- if(term)html+='<a href="connections.html?find='+encodeURIComponent(term[1])+'">查看同一概念的其他出处 ↗</a>';
- if(course==='phys'&&/^#m/.test(location.hash))html+='<a href="practice.html#phys?ch='+(Number(location.hash.match(/^#m(\d+)/)?.[1])-1)+'">本章习题 ↗</a>';
- mount.innerHTML='<div style="display:flex;gap:6px 12px;flex-wrap:wrap;margin-top:16px;padding:12px 8px;border-top:1px solid #d6e4e3;font:14px/1.7 system-ui;color:#006865">'+html+'</div>';
- mount.querySelectorAll('a').forEach(a=>a.style.cssText="color:#06665c;text-decoration:none;display:inline-block;font-size:14px;padding:3px;background:transparent")
-};
-const phys=location.pathname.endsWith('physiology.html'),pane=document.getElementById(phys?'explain':'side');
-if(!pane)return;
-function invite(){
- if(pane.hidden)return;
- let old=pane.querySelector('.bridgeLinks');if(old)old.remove();
- let title=pane.querySelector('h2,h3')?.textContent||'',slot=document.createElement('div');slot.className='bridgeLinks';
- let found=rows.filter(x=>phys?(location.hash+'-').startsWith('#m'+x.p+'-')||location.hash.startsWith('#m'+x.p+'.'):location.pathname.endsWith('network.html')&&location.hash.split('-')[0]==='#'+x.b);
- window.studyLinks(slot,pane.textContent.slice(0,750),phys?'phys':'bio',[...found,...window.findRelations(title)]);
- if(title&&title.length<=28&&/^#(?:point-\d+|\d+-\d+|m\d+\.\d+)/.test(location.hash)&&!/[→⇌]/.test(title)){
- const jump=document.createElement('a');jump.href='connections.html?find='+encodeURIComponent(title.trim());jump.textContent='查找「'+title.trim()+'」的其他出处 ↗';jump.style.cssText='font-size:14px;line-height:1.7;color:#06665c;padding:3px;display:inline-block;text-decoration:none;background:transparent';slot.firstElementChild.appendChild(jump)
+'use strict';
+const B=school.blocks,all=Object.values(B),subjects={bio:'生物化学与分子生物学',phys:'生理学',cell:'医学细胞生物学'};
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const chapter=t=>t.ch?'第 '+t.ch+' 章':'绪论';
+const normalize=s=>String(s).normalize('NFKC').toLowerCase().replace(/[\s·‐‑\-–—]/g,'');
+const topics=all.filter(t=>t.id.startsWith('tb')).map(t=>({tags:t.tags.map(normalize),items:[t,...t.related.map(k=>B[k])]}));
+const normCards=all.filter(t=>!t.tags.length).map(t=>[t,t.pairs.map(x=>normalize(x[0])).filter(v=>v.length>=3)]);
+function find(text,source){
+ let v=normalize(text);
+ if(!v)return [];
+ let scores=[];
+ for(let g of topics){
+ let score=Math.max(0,...g.tags.map(k=>k&&v.includes(k)?k===v?25:k.length:0));
+ if(score>1)for(let t of g.items)if(t.subj!==source)scores.push([t,score+0.2]);
  }
- pane.appendChild(slot)
+ for(let [t,terms] of normCards)if(t.subj!==source){
+ let best=Math.max(0,...terms.map(k=>v.includes(k)?k===v?24:k.length:0));
+ if(best)scores.push([t,best]);
+ }
+ return scores.sort((a,b)=>b[1]-a[1]).map(p=>p[0]);
 }
-let timer;
-new MutationObserver(rec=>{if(rec.some(r=>r.type==='attributes'||[...r.addedNodes,...r.removedNodes].some(n=>n.className!=='bridgeLinks'))) {clearTimeout(timer);timer=setTimeout(invite,50)}}).observe(pane,{childList:true,attributes:true,attributeFilter:['hidden']});invite()
+function choices(arr,n=3){
+ let out=[],seen=new Set;
+ for(let t of arr)if(t&&!seen.has(t.subj)){seen.add(t.subj);out.push(t)}
+ for(let t of arr)if(t&&!out.includes(t))out.push(t);
+ return out.slice(0,n)
+}
+function link(t,brief=false){
+ return '<a class="goK '+t.subj+'" href="'+t.url+'" title="'+safe(t.unit+' · '+t.title)+'"><span>《'+subjects[t.subj]+'》'+chapter(t)+'</span><strong>'+safe(t.title)+' ↗</strong></a>';
+}
+function refs(rows,heading='其他教材也讲到'){
+ return rows.length?'<div class="refs"><div class="refsTitle">'+heading+'</div>'+rows.map(t=>link(t)).join('')+'</div>':''
+}
+function jump(title){
+ return '<a class="moreK" href="search.html?q='+encodeURIComponent(title)+'">搜索「'+safe(title)+'」 ↗</a>'
+}
+function card(t){
+ let fixed=t.related.map(k=>B[k]),title=safe(t.title),pick=choices([...fixed,...find(t.title,t.subj)],t.tags.length?2:3);
+ let labs=t.raw?'<div class="studyGrid">'+t.raw.map(r=>'<div><a href="search.html?q='+encodeURIComponent(r[0])+'">'+safe(r[0])+' ↗</a>'+t.axes.slice(1).map((v,i)=>'<p><span>'+safe(v)+'</span>'+safe(r[i+1])+'</p>').join('')+'</div>').join('')+'</div>':t.pairs.map(([a,d])=>{
+ let direct=t.tags.length?[]:find(a,t.subj).filter(u=>!pick.includes(u));
+ return '<div class="concept"><div class="conceptName">'+(t.tags.length?safe(a):'<a title="查找此概念" href="search.html?q='+encodeURIComponent(a)+'">'+safe(a)+' ↗</a>')+'</div><div class="conceptDesc">'+safe(d)+'</div>'+(direct.length?refs(choices(direct,2),'相关讲解'):'')+'</div>'}).join('');
+ return '<div class="knowledge" data-unit="'+t.id+'" id="kp'+t.id+'"><div class="kLabel">'+chapter(t)+'　·　'+safe(t.unit)+'</div><h3>'+title+'</h3>'+labs+
+ refs(pick)+(t.example?'<details class="kCase"><summary>想一想　'+safe(t.example[0])+'</summary>'+t.example.slice(1).map(s=>'<p>'+safe(s)+'</p>').join('')+'</details>':'')+
+ '<div class="kTools">'+(t.map?'<a href="'+t.map+'">看图 · '+safe(t.mapTitle)+' ↗</a>':'')+(t.quiz?'<a href="'+t.quiz+'">从相关题开始 ↗</a>':'')+(t.tags.length?jump(t.tags[0]):'')+'</div></div>'
+}
+function inline(text,source){return refs(choices(find(text,source),2))}
+function map(source,path,title,body=''){
+ let fixed=all.filter(t=>t.map===path&&!t.raw).sort((a,b)=>Number(!!b.tags.length)-Number(!!a.tags.length)),matches=choices([...find(title,source),...fixed.flatMap(t=>t.related.map(k=>B[k])),...find(body,source)],2);
+ return refs(matches)+(fixed.length?refs([fixed[0]],'本章精讲'):'')+(title&&title.length<30?jump(title):'')
+}
+Object.assign(school,{all,find,refs,card,inline,chapter,map,normalize,physSection:(c,j)=>all.filter(t=>t.subj==='phys'&&t.ch===c&&t.sec===j).map(card).join('')});
+window.studyLinks=(mount,id,text,source,topic)=>{
+ let unit=B[topic||school.clubs[id]],ch=Number(id.split('-')[1])+(source!=='bio'?1:0);
+ let local=all.filter(t=>t.subj===source&&t.ch===ch);
+ if(!unit)unit=local.find(t=>t.pairs.some(([name])=>text.includes(name)))||local[0];
+ let exact=text.match(/请解释「([^」]+)」/);
+ let links=choices([...(unit?.related||[]).map(k=>B[k]),...find(exact?.[1]||text,source)],2);
+ mount.innerHTML=(unit?refs([unit],'回到本章'):'')+refs(links)+(exact?jump(exact[1]):'');
+};
+function observe(){
+ const net=location.pathname.endsWith('network.html'),plate=location.pathname.endsWith('gallery.html'),pane=document.getElementById(plate?'notes':'side');
+ if(!pane)return;
+ let timer;
+ function attach(){
+ let old=document.querySelector('.bridgeLinks');if(old)old.remove();
+ if(pane.hidden)return;
+ let title=(plate?document.querySelector('h1,h2'):pane.querySelector('h2,h3'))?.textContent?.trim()||'';
+ let path=net?'network.html'+location.hash.split('-')[0]:'none',src=plate&&location.hash.startsWith('#F')?'phys':'bio';
+ let text=pane.textContent.slice(0,490);
+ let html=map(src,path,title,text);
+ if(!html)return;
+ let el=document.createElement('div');el.className='bridgeLinks';el.innerHTML=html;
+ if(plate)pane.after(el);else pane.appendChild(el)
+ }
+ new MutationObserver(rs=>{if(rs.some(r=>r.type==='attributes'||[...r.addedNodes,...r.removedNodes].some(n=>n.className!=='bridgeLinks'))){clearTimeout(timer);timer=setTimeout(attach,20)}}).observe(pane,{childList:true,attributes:true,attributeFilter:['hidden']});
+ attach()
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',observe);else observe();
 })();

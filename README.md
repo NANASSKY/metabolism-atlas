@@ -1,6 +1,6 @@
-# 医学图志 · 生物化学、生理学与医学细胞生物学
+# 明日香医典 · 生物化学、生理学与医学细胞生物学
 
-**[课程首页](https://nanassky.github.io/metabolism-atlas/) · [习题中心](https://nanassky.github.io/metabolism-atlas/practice.html) · [中文反应地图](https://nanassky.github.io/metabolism-atlas/network.html) · [生理学地图](https://nanassky.github.io/metabolism-atlas/physiology.html) · [医学细胞生物学](https://nanassky.github.io/metabolism-atlas/cell.html) · [跨科串联](https://nanassky.github.io/metabolism-atlas/connections.html) · [90 幅图解](https://nanassky.github.io/metabolism-atlas/gallery.html)**
+**[课程首页](https://nanassky.github.io/metabolism-atlas/) · [习题中心](https://nanassky.github.io/metabolism-atlas/practice.html) · [中文反应地图](https://nanassky.github.io/metabolism-atlas/network.html) · [生理学地图](https://nanassky.github.io/metabolism-atlas/physiology.html) · [医学细胞生物学](https://nanassky.github.io/metabolism-atlas/cell.html) · [生化分章](https://nanassky.github.io/metabolism-atlas/biochem-notes.html) · [知识搜索](https://nanassky.github.io/metabolism-atlas/search.html)**
 
 这是一套给医学生用的中文复习图谱。复习生化时，可以沿着箭头追踪一个分子的去向，点开每一步看哪种酶参与了反应。复习生理时，可以从一个器官出发，顺着调节过程理解它怎样与其他器官配合。
 
@@ -23,21 +23,21 @@
 | 查英文反应名，对照中文讲解 | [代谢总图](https://nanassky.github.io/metabolism-atlas/biochemistry.html)保留英文原图，可搜索酶、代谢物或图号。点图中的名称查看相关笔记。 |
 | 逐步梳理代谢通路 | [中文反应地图](https://nanassky.github.io/metabolism-atlas/network.html)收录 99 条通路与过程，共 326 步。点箭头看反应，点物质名找相关通路。 |
 | 按章节复习生理学 | 从[人体细览](https://nanassky.github.io/metabolism-atlas/physiology.html#body0)点选器官，或按[逐节精讲](https://nanassky.github.io/metabolism-atlas/physiology.html#guide)阅读 13 章、66 节内容。另有 80 条机制讲解、221 个名词和 [200 道自测题](https://nanassky.github.io/metabolism-atlas/physiology.html#test)。 |
-| 看图回忆，查漏补缺 | [高清图册](https://nanassky.github.io/metabolism-atlas/gallery.html)含 78 幅生化图和 12 幅生理图。可按学科筛选，查看教材出处，收藏不熟的图，再用「待复习」筛选尚未完成的图。 |
+| 看图回忆，查漏补缺 | 78 幅生化图和 12 幅生理图随课程提供。用知识搜索查找图名或图号，点开可放大阅读。 |
 
-## 细胞结构和跨科串联
+## 细胞结构与知识搜索
 
 [细胞结构图](https://nanassky.github.io/metabolism-atlas/cell.html)可以点选细胞器，进入相应章节。按《医学细胞生物学》的 18 章组织导读、机制和核心概念，标注 *Molecular Biology of the Cell* 第 7 版的对应章节。插图用作学习示意。
 
-在包含 32 个主题的[跨科串联](https://nanassky.github.io/metabolism-atlas/connections.html#t0)中选择或搜索一个主题，比如胰岛素。沿着三条链接分别查看糖原合成、胰岛分泌与细胞信号转导，再从同页进入相关练习。
+[知识搜索](https://nanassky.github.io/metabolism-atlas/search.html?q=ADH)支持中文名称、常用英文缩写、多个关键词和学科筛选。可以只看讲解、图解或习题。复习时，点击具体知识点下的书名和章节，就能切到另一门课的相关段落。例如从[糖原合成](https://nanassky.github.io/metabolism-atlas/biochem-notes.html#7-tb0)跳转到[胰岛素分泌](https://nanassky.github.io/metabolism-atlas/physiology.html#kptp0)与[GLUT4 转位](https://nanassky.github.io/metabolism-atlas/cell.html#12-tc0)。
 
 ## 习题中心
 
-- [生物化学与分子生物学](https://nanassky.github.io/metabolism-atlas/practice.html#bio)含绪论及 27 章，共 345 题。
-- [生理学](https://nanassky.github.io/metabolism-atlas/practice.html#phys)共 13 章，305 题。
-- [医学细胞生物学](https://nanassky.github.io/metabolism-atlas/practice.html#cell)共 18 章，306 题。
+- [生物化学与分子生物学](https://nanassky.github.io/metabolism-atlas/practice.html#bio)含绪论及 27 章，共 3000 题。
+- [生理学](https://nanassky.github.io/metabolism-atlas/practice.html#phys)共 13 章，3000 题。
+- [医学细胞生物学](https://nanassky.github.io/metabolism-atlas/practice.html#cell)共 18 章，3000 题。
 
-共 956 道原创自测题，含 A1、A2、B、X 型选择题及名词解释、论述题、案例分析题。B 型共用选项，每个小题计一次。按章节、题型和掌握情况筛选。选择题提交后显示各选项的理由，主观题按参考答案自评。草稿在当前页面临时保留，掌握情况和进度只存于当前浏览器。原生理学地图中的自测独立保留。
+共 9000 道自测题（含同考点的不同问法），含 A1、A2、B、X 型选择题及名词解释、简答题、论述题、案例分析题。B 型共用选项，每个小题计一次。支持按章节、题型、练习范围和掌握情况筛选。每科 3,000 题含同一考点的变式，三个题库合计 2,094 道基础与首轮题、6,906 道变式。基础题偏重概念与机制，变式由同一组知识的不同属性、情境或比较关系生成，适合针对薄弱点重练。选择题提交后显示各选项的理由，主观题按参考答案自评。草稿在当前页面临时保留，掌握情况和进度只存于当前浏览器。原生理学地图中的自测独立保留。
 
 ## 在手机和平板上使用
 
@@ -52,5 +52,9 @@
 生理学章节按《生理学》第 10 版编排。人体图为 AI 辅助绘制的教学示意，为同时展示不同深度的器官，部分空间关系经过简化。复习时请结合教材核对。
 
 延伸阅读可参考 NCBI Bookshelf 的[胰岛素受体与信号转导](https://www.ncbi.nlm.nih.gov/sites/books/NBK378978/)和[胃壁细胞](https://www.ncbi.nlm.nih.gov/books/NBK547758/)。
+
+其他参考资料见 NCBI Bookshelf 的[细胞与分子机制](https://www.ncbi.nlm.nih.gov/books/NBK9962/)和[生理学专题](https://www.ncbi.nlm.nih.gov/books/NBK470170/)。
+
+补充对读可查 [平均动脉压](https://www.ncbi.nlm.nih.gov/books/NBK538226/)、[糖原代谢](https://www.ncbi.nlm.nih.gov/sites/books/NBK539802/)、[氧的运输](https://www.ncbi.nlm.nih.gov/books/NBK54103/)和[细胞周期](https://www.ncbi.nlm.nih.gov/books/NBK26869/)。
 
 发现错字、反应方向或图中标注有误，欢迎[提交反馈](https://github.com/NANASSKY/metabolism-atlas/issues)，附上页面链接及对应的反应名、章节或图号，便于核对。

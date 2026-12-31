@@ -32,3 +32,21 @@ body[data-view=cell]{--accent:#63449b}body[data-view=cell] .headline h1{font-siz
 .excerpt mark{background:#fff1bb;color:#653912;border-radius:3px}.wordlink:hover,.found a:hover{color:#086c64;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:820px){#toc:has(>p),#toc.filtering{order:-1}#toc.filtering{max-height:47vh;overflow:auto}.themes{max-height:none}}
 
+
+#lesson{min-width:0}body[data-view=biochem-notes] .headline h1{font-size:clamp(23px,3vw,36px)}
+body[data-view=biochem-notes] #toc a:hover,body[data-view=biochem-notes] #toc [aria-current]{color:#075d55;background:#e2f4ea}
+body[data-view=biochem-notes] #toc b,body[data-view=biochem-notes] .read h2{color:#0f554d}
+.sectionNav{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 5px}.sectionNav a{font-size:14px;color:#075f56;padding:5px 12px;border-radius:6px;background:#eef6f4}
+.sectionNav a:hover{background:#d9eee9}.read>.press{margin-top:22px}.read .knowledge h3{margin-top:4px}
+@media(max-width:820px){#toc.short{min-width:0;flex-wrap:wrap}#toc.short a[aria-current]{flex:1;min-width:135px}.cellgrid #toc.short #chapNav{white-space:nowrap}.find{min-width:0;max-width:100%}}
+
+
+.findPage{max-width:940px;margin:0 auto;min-height:65vh;padding:38px 0 56px}.searchIntro h1{font:800 clamp(29px,4vw,39px)/1.35 var(--serif);color:#123c39;margin:0}.searchIntro p,.examples p{font-size:15px;line-height:1.8;color:#526871;margin:10px 0 19px}
+#lookupForm{display:flex;gap:14px;padding:9px 10px 9px 21px;background:white;border-radius:16px;border:1px solid #a0bbb7;box-shadow:0 5px 18px #1f565509;align-items:center;color:#116c61}#lookupForm:focus-within{outline:3px solid #cfeae2;border-color:#2d8775}#lookupForm input{font:inherit;color:#0e3733;font-size:17px;border:0;outline:0;min-width:0;flex:1;background:transparent;width:0}#lookupForm .press{color:white;background:#08685c;padding:12px 26px}
+.refine,.examples{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.examples{margin:26px 0}.examples h2{font:700 18px var(--serif);width:100%;margin:10px 0}.examples h2 button{font-size:12px;padding:3px 10px;margin-left:8px}
+.examples button,.refine button,.moreHits{font-size:14px;border:1px solid #d7e1df;background:#fff;border-radius:10px;padding:8px 15px;color:#344e51}.refine button:hover,.examples button:hover,.moreHits:hover{background:#e8f4f0}.refine button[aria-pressed=true]{background:#165e54;color:white;border-color:#165e54}.refine small{font:12px system-ui;opacity:.88}.examples p{width:100%;font-size:14px}
+.refine{margin:20px 0 12px}.refine.types{margin:0 0 18px}.types button{border:none;background:none}.types button[aria-pressed=true]{background:#d9f1e7;color:#0f554d;font-weight:700}.altWords,.hitSummary{margin:15px 0 8px;font-size:14px;color:#496c67;line-height:1.65;overflow-wrap:anywhere}.hitSummary{display:flex;justify-content:space-between;border-top:1px solid #dae3e1;padding-top:17px}.hitSummary button{color:#08685c;font:inherit}
+a.hit{display:block;background:white;color:#1c3844;padding:18px 22px;border:1px solid #dce6e2;border-radius:13px;margin-top:11px;text-decoration:none;overflow-wrap:anywhere}
+.hit:hover{border-color:#8aaba6;box-shadow:0 4px 14px #3056490a}.hitLabel{color:#5e737a;font-size:13px;line-height:1.75}.hitLabel b{background:#e6f5ee;color:#146052;border-radius:4px;padding:3px 7px;margin-right:5px}.hit.phys b{background:#fae8db;color:#823127}.hit.cell b{background:#efe9f9;color:#503381}.hit h2{font:650 18px/1.65 system-ui;margin:8px 0 2px}.hit p{margin:5px 0 0;font-size:15px;line-height:1.72;color:#47606a}.hit mark{color:inherit;background:#ffedaf;border-radius:3px}.moreHits{display:block;margin:20px auto}
+@media(max-width:700px){.findPage{padding:23px 0}#lookupForm{gap:6px;padding:6px 6px 6px 11px}#lookupForm .press{padding:9px 15px;font-size:14px}#lookupForm input{font-size:16px}.refine{gap:6px}.refine button{padding:7px 9px;font-size:13px}.refine small{font-size:11px}.hit h2{font-size:16px}a.hit{padding:14px}.searchIntro p{font-size:14px}.hit p{font-size:14px}.hitLabel{font-size:12px}.refine.types button{padding:5px 7px}}
+

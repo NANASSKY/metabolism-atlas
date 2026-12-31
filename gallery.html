@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; worker-src 'self'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<link rel="icon" href="icon192.png"><title>生物化学与生理学 · 通路图谱</title>
+<link rel="icon" href="icon192.png"><link rel="stylesheet" href="refs.css"><script src="lessons.js"></script><script src="bridge.js"></script><title>生物化学与生理学 · 明日香医典</title>
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 :root{--ink:#15334c;--text:#243f56;--faint:#566e81;--paper:#f5f7fa;--line:#dae3eb;--accent:#006f68;--pale:#e3f4ef;--side:292px;--head:68px;--radius:16px}
@@ -127,7 +127,7 @@ body.freeze{overflow:hidden}
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
 </svg>
 <header class="flex" id="top">
-<div class="name"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" stroke="none" fill="#006f68"/><path stroke="white" stroke-width="2.3" d="M11 27l9-15 9 15H11"/><g stroke="#006f68" fill="#fff"><circle cx="11" cy="27" r="5"/><circle cx="20" cy="12" r="5"/><circle cx="29" cy="27" r="5" fill="#f4c06a"/></g></svg>通路图谱<span class="subtitle">生物化学与生理学</span></div>
+<div class="name"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" stroke="none" fill="#006f68"/><path stroke="white" stroke-width="2.3" d="M11 27l9-15 9 15H11"/><g stroke="#006f68" fill="#fff"><circle cx="11" cy="27" r="5"/><circle cx="20" cy="12" r="5"/><circle cx="29" cy="27" r="5" fill="#f4c06a"/></g></svg>明日香医典<span class="subtitle">生物化学与生理学</span></div>
 <div class="strip"><button id="atlasLaunch">回首页</button>
 <button class="mobile action" id="open" aria-controls="catalog" aria-expanded="false"><svg><use href="#search"/></svg>目录与搜索</button>
 <button class="step" id="prev" title="上一张（←）"><svg><use href="#left"/></svg>上一张</button>
@@ -287,7 +287,7 @@ function select(i,writeHash=true){
  ['en','title','lead'].forEach(k=>$(k).textContent=r[k]);
  $('src').textContent=r.src.replace(/[\s·]*(?=Lehninger|Guyton)/g,'\n').replace(/\n+/g,'\n').trim();
  $('chart').src='img/'+r.key+'.webp';$('chart').alt=r.title+'。'+r.lead;
- document.title=r.key+' '+r.title+' · 通路图谱';
+ document.title=r.key+' '+r.title+' · 明日香医典';
  drawNotes();updateHeader();if(!full.hidden)showBig();
  if(writeHash && location.hash!=='#'+r.key){
   try{history.replaceState(null,'','#'+r.key)}catch(_){}

@@ -18,72 +18,42 @@ const lessons=`1|从一个细胞到一种症状|分子改变>细胞功能异常>
 17–18、20|细胞受损后有哪些结局|感受损伤>检查点停滞>修复或衰老>严重时启动死亡程序|衰老细胞可长期保持代谢活动。线粒体凋亡途径经细胞色素 c 和起始半胱天冬酶 9，死亡受体途径常经半胱天冬酶 8，两者都可激活执行者。自噬通常承担回收与稳态维持，判断自噬依赖性死亡需要明确因果证据。
 21–22|干细胞如何补充成熟组织|龛维持干性>祖细胞扩增>谱系分化>成熟细胞更新|判断干细胞要同时考察长期自我更新和产生分化后代的潜能。一个干细胞群体可以借助不对称分裂，也可以靠不同细胞的对称更新与对称分化在总体上达到平衡。龛环境变化可能改变这一平衡。
 8、21–22|怎样判断体外模型能解释什么|确定细胞来源>辨认组织层次>评价可重现功能>判断外推范围|原代细胞、细胞系、三维类器官和工程组织能回答的医学问题各有侧重。模型评价需同时考虑细胞身份、结构、功能和遗传稳定性。类器官可重现部分组织功能，复杂器官的血流、神经和免疫调节仍需另行评价。`.split('\n').map(r=>r.split('|'));
-const X=window.relations;
-const chapter=(n)=>cells[n-1].title;
-const label=n=>two(n)+'　'+chapter(n);
-const search=(tip)=>'<label class="find">'+icon('search')+'<input type="search" id="lookup" placeholder="'+tip+'" aria-label="'+tip+'"></label>';
-const links=(a)=>a.map(x=>'<a class="related" href="connections.html#t'+x.i+'">'+x.tags[0]+icon('up',14)+'</a>').join('');
-function cellView(){
- const n=Number(location.hash.slice(1)),active=Number.isInteger(n)&&n>=1&&n<=18;
- document.title=(active?chapter(n):'医学细胞生物学')+' · 医学图志';
- main.innerHTML='<div class="headline"><h1><a href="cell.html">医学细胞生物学</a></h1>'+search('搜索章节、细胞器或考点')+'</div><div class="cellgrid"><aside id="toc"></aside><div id="lesson"></div></div>';
+const isBio=document.body.dataset.view==='biochem-notes',code=isBio?'bio':'cell',units=questions[code],offset=isBio?0:1,book=isBio?'生物化学与分子生物学':'医学细胞生物学';
+function show(){
+ const [chapter,focus]=location.hash.slice(1).split('-'),n=chapter===''?(isBio?0:-1):Number(chapter),i=n-offset,active=Number.isInteger(i)&&!!units[i];
+ const notes=school.all.filter(t=>t.subj===code),here=notes.filter(t=>t.ch===n),unit=units[i],base=isBio?'biochem-notes.html':'cell.html';
+ document.title=(active?unit.title:book)+' · 明日香医典';
+ main.innerHTML='<div class="headline"><h1><a href="'+base+'">'+book+'</a></h1><label class="find">'+icon('search')+'<input type="search" id="lookup" placeholder="筛选本书章节和概念" aria-label="筛选本书章节和概念"></label></div><div class="cellgrid"><aside id="toc"></aside><div id="lesson"></div></div>';
  function toc(){
- const term=$('lookup').value.toLowerCase().trim();
- $('toc').innerHTML='<a href="cell.html" class="conav" '+(!active?'aria-current="page"':'')+'>'+icon("book")+'细胞结构图</a>'+cells.map((a,i)=>[a.title,...lessons[i],...a.questions.map(t=>t[1])].join(' ').toLowerCase().includes(term)?'<a href="#'+(i+1)+'" '+(n===i+1?'aria-current="page"':'')+'><b>'+two(i+1)+'</b>'+a.title+'</a>':'').join('');
- if($('toc').children.length===1)$('toc').insertAdjacentHTML('beforeend','<p>未匹配章节，可换关键词。</p>');
+ const term=school.normalize($('lookup').value);
+ $('toc').innerHTML=(isBio?'<a class="conav" href="biochemistry.html">代谢总图 ↗</a><a class="conav" href="network.html">中文反应图 ↗</a>':'<a href="cell.html" class="conav" '+(!active?'aria-current="page"':'')+'>'+icon("book")+'细胞结构图</a>')+units.map((a,j)=>{
+ const points=notes.filter(t=>t.ch===j+offset),match=points.find(t=>school.normalize([t.title,...t.pairs.flat()].join(' ')).includes(term));
+ return match||school.normalize(a.title+(isBio?'':lessons[j].join(' '))).includes(term)?'<a href="#'+(j+offset)+(term&&match?'-'+match.id:'')+'" '+(i===j?'aria-current="page"':'')+'><b>'+two(j+offset)+'</b>'+a.title+'</a>':''}).join('');
+ if(term)$('toc').insertAdjacentHTML('beforeend','<a class="conav" href="search.html?q='+encodeURIComponent($('lookup').value)+'">在三科中搜索 ↗</a>');
  }
  $('lookup').oninput=()=>{$('toc').classList.remove('short');$('toc').classList.toggle('filtering',!!$('lookup').value);toc()};toc();
  if(active){
- const [en,title,chain,intro]=lessons[n-1],unit=cells[n-1],examples=unit.questions.filter(q=>q[0]==='案例分析题'||q[0]==='论述题'),words=unit.questions.filter(q=>q[0]==='名词解释');
- const rel=[...new Set([...X.filter(t=>+t.c===n),...window.findRelations(unit.title+' '+intro+' '+words.map(w=>w[1]).join(' '))])].slice(0,9);
- $('lesson').innerHTML='<article class="read"><small>第 '+n+' 章　·　教材导读</small><h2>'+unit.title+'</h2><h3>'+title+'</h3><p>'+intro+'</p><ol class="chain">'+chain.split('>').map(k=>'<li>'+k+'</li>').join('')+'</ol>'+
- '<h3>核心概念</h3><dl>'+words.map(w=>'<dt><a class="wordlink" title="查找其他章节和习题" href="connections.html?find='+encodeURIComponent(w[1].slice(4,-2))+'">'+w[1].slice(4,-2)+' ↗</a></dt><dd>'+w[2][0]+'</dd>').join('')+'</dl>'+
- examples.map(q=>'<h3>'+q[1]+'</h3>'+q[2].map(s=>'<p>'+s+'</p>').join('')).join('')+
- (rel.length?'<h3>跨科串联</h3>'+links(rel):'')+'<div class="readref">英文延伸　Molecular Biology of the Cell，第 7 版，第 '+en+' 章相关主题</div><a class="press" href="practice.html#cell?ch='+(n-1)+'">练习本章 '+unit.questions.length+' 题'+icon('arrow')+'</a></article><div class="pager"><a href="'+(n>1?'#'+(n-1):'cell.html')+'">← '+(n>1?'上一章':'细胞结构图')+'</a><a href="'+(n<18?'#'+(n+1):'cell.html')+'">'+(n<18?'下一章':'细胞结构图')+' →</a></div>';
- }else{
+ const [en,title,chain,intro]=isBio?[]:lessons[i],examples=unit.questions.filter(q=>!q[4]&&['论述题','案例分析题'].includes(q[0])&&!here.some(t=>t.example?.[0]===q[1]));
+ const sectionNav='<div class="sectionNav">'+here.map(t=>'<a href="#'+n+'-'+t.id+'">'+esc(t.title)+'</a>').join('')+'</div>';
+ $('lesson').innerHTML='<article class="read"><small>'+(n?'第 '+n+' 章':'绪论')+'　·　'+here.length+' 组讲解</small><h2>'+esc(unit.title)+'</h2>'+
+ (isBio?'':'<h3>'+title+'</h3><p>'+intro+'</p><ol class="chain">'+chain.split('>').map(k=>'<li>'+k+'</li>').join('')+'</ol>'+school.inline(title+' '+intro,code))+
+ sectionNav+here.map(school.card).join('')+
+ examples.map(q=>'<h3>'+esc(q[1])+'</h3>'+q[2].map(s=>'<p>'+esc(s)+'</p>').join('')+school.inline(q[1],code)).join('')+
+ (isBio?'':'<div class="readref">英文延伸　Molecular Biology of the Cell，第 7 版，第 '+en+' 章相关主题</div>')+
+ '<a class="press" href="practice.html#'+code+'?ch='+i+'">练习本章 '+unit.questions.length+' 题'+icon('arrow')+'</a></article><div class="pager"><a href="'+(i>0?'#'+(n-1):isBio?'biochemistry.html':base)+'">← '+(i>0?'上一章':isBio?'代谢总图':'细胞结构图')+'</a><a href="'+(i<units.length-1?'#'+(n+1):base)+'">'+(i<units.length-1?'下一章':'回到开头')+' →</a></div>';
+ }else if(isBio){location.replace(base+'#0');return}else{
  const dots=[[34,37,8,'细胞核','核膜分隔核质和胞质，核孔复合体负责选择性交换，核仁参与核糖体亚基组装。'],[70,17,6,'线粒体','内膜上的呼吸链建立质子梯度，ATP 合酶将其转化为化学能。'],[55,38,5,'粗面内质网','膜表面的颗粒是核糖体，新生分泌蛋白可在合成时进入内质网腔。'],[77,54,5,'高尔基复合体','扁平膜囊有顺面和反面之分，接收内质网货物并进一步修饰、分选。'],[91,30,4,'细胞膜','磷脂双层形成基本屏障，膜蛋白控制通透性并感受细胞外信号。'],[47,85,7,'细胞骨架','细胞质中分布着细丝和管状结构，参与支撑、运动和细胞器转运。'],[70,44,5,'运输囊泡','膜囊把选定货物送至目标区室，出芽与融合保持膜的内外方向。']];
  $('lesson').innerHTML='<div class="mapcell"><div class="cellpicture"><img src="img/cell.webp" alt="动物细胞剖面示意图">'+dots.map(([x,y,n,name],i)=>'<button class="spot" data-spot="'+i+'" style="left:'+x+'%;top:'+y+'%" aria-label="'+name+'">'+(i+1)+'</button>').join('')+'</div><div class="labels"><small>动物细胞 · 结构示意</small><h2>点选细胞结构</h2>'+dots.map(([, , ,name],i)=>'<button data-spot="'+i+'"><b>'+two(i+1)+'</b>'+name+'</button>').join('')+'</div><div id="focusCell" aria-live="polite"></div></div><div class="readref">插画为辅助学习的结构示意，细胞器的比例和位置经过简化。选择目录可阅读全部 18 章。</div>';
  const select=i=>{let [x,y,n,title,p]=dots[i];document.querySelectorAll('[data-spot]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.spot===i)));
- $('focusCell').innerHTML='<div><h3>'+title+'</h3><p>'+p+'</p></div><a class="press" href="#'+n+'">读第 '+n+' 章'+icon('arrow',15)+'</a>'};
+ $('focusCell').innerHTML='<div><h3>'+title+'</h3><p>'+p+'</p>'+school.inline(title+' '+p,'cell')+'</div><a class="press" href="#'+n+'">读第 '+n+' 章'+icon('arrow',15)+'</a>'};
  document.querySelectorAll('[data-spot]').forEach(b=>b.onclick=()=>select(+b.dataset.spot));select(0)
+ 
  }
  if(active&&innerWidth<821&&!$('lookup').value){$('toc').classList.add('short');$('toc').insertAdjacentHTML('afterbegin','<button id="chapNav">'+icon('list')+'全部章节</button>');$('chapNav').onclick=()=>$('toc').classList.remove('short')}
- window.scrollTo(0,0)
+ const highlight=focus&&$('kp'+focus);
+ if(highlight)highlight.classList.add('selectedK');
+ if(active&&innerWidth>=821){let toc=$('toc'),selected=toc.querySelector('[aria-current]');if(selected)toc.scrollTop=selected.offsetTop-toc.offsetTop-toc.clientHeight*.35}
+ if(highlight)highlight.scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }
-function connections(){
- let active=X.find(a=>location.hash==='#t'+a.i)||X[0];
- main.innerHTML='<div class="headline"><h1>跨科串联</h1>'+search('搜索物质或知识点')+'</div><section class="connect"><div class="themes"></div><div id="linked"></div></section>';
- const topics=document.querySelector('.themes'),input=$('lookup');
- function show(){
- const raw=input.value.trim(),norm=s=>s.toLowerCase().replace(/[\s·—–-]/g,''),t=norm(raw),results=X.filter(r=>norm([r.title,...r.tags,...r.notes].join('')).includes(t)).sort((a,b)=>Number(b.tags.some(g=>norm(g)===t))-Number(a.tags.some(g=>norm(g)===t)));
- if(!t&&!location.hash)active=X[0];
- topics.innerHTML=results.map(r=>'<a href="connections.html#t'+r.i+'" '+(active===r?'aria-current="page"':'')+'>'+r.tags[0]+'</a>').join('');
- const r=t?results[0]:active;topics.querySelectorAll('[aria-current]').forEach(a=>a.removeAttribute('aria-current'));
- if(r){topics.querySelector('[href="connections.html#t'+r.i+'"]')?.setAttribute('aria-current','page')}
- let html='';
- if(r){
- const steps={0:2,3:0};const sections=[['network.html#'+r.b+'-'+(steps[r.i]||0),'中文通路','network.html#'+r.b],['physiology.html#m'+r.p,'生理机制','physiology.html#m'+r.p],['cell.html#'+r.c,'细胞章节','cell.html#'+r.c]];
- html='<h2>'+r.title+'</h2><div class="trilogy">'+courses.slice(0,3).map((c,i)=>{
- let [url,type,id]=sections[i],target=directory.find(d=>d[2]===id)?.[0]||chapter(+r.c);
- return '<a class="slice" style="'+tint(c)+'" href="'+url+'"><small>'+c.title+'</small><h3>'+target+'</h3><p>'+r.notes[i]+'</p><b>打开'+type+' '+icon('up',16)+'</b></a>'}).join('')+'</div>';
- }
- const keyword=t?raw:r.tags[0];
- const matches=directory.filter(d=>norm(d[0]+' '+(d[3]||'')).includes(norm(keyword))).sort((a,b)=>Number(norm(b[0]).includes(norm(keyword)))-Number(norm(a[0]).includes(norm(keyword))));
- const grouped=new Map();for(const d of matches){if(!grouped.has(d[1]))grouped.set(d[1],[]);grouped.get(d[1]).push(d)}
- const lists=[...grouped.values()];matches.splice(0);
- for(let i=0;lists.some(arr=>arr[i]);i++)for(const arr of lists)if(arr[i])matches.push(arr[i]);
- const groups=courses.map(c=>{let local=bank[c.id].filter(q=>[q.q,q.kind,questions[c.id][q.ch].title,...q.a,...(q.mc?.opts||[]).map(x=>x[0])].join(' ').toLowerCase().includes(keyword.toLowerCase()));return local.length?'<a class="related" href="practice.html#'+c.id+'?query='+encodeURIComponent(keyword)+'">'+c.title+' · '+local.length+' 题 '+icon('arrow',14)+'</a>':''}).join('');
- if(!r&&(groups||matches.length))html+='<h2>与“'+esc(keyword)+'”相关的内容</h2>';
- if(groups)html+='<h3>相关练习</h3>'+groups;
- if(matches.length)html+='<h3>图谱与课程中的相关位置 · '+matches.length+' 处</h3><div class="found">'+matches.map(d=>{
- let i=d[3].toLowerCase().indexOf(keyword.toLowerCase()),start=Math.max(0,i-14),end=i+keyword.length+20;
- let context=i<0?'':'<span class="excerpt">'+(start?'…':'')+esc(d[3].slice(start,i))+'<mark>'+esc(d[3].slice(i,i+keyword.length))+'</mark>'+esc(d[3].slice(i+keyword.length,end))+(end<d[3].length?'…':'')+'</span>';
- return '<a href="'+esc(d[2])+'"><div><small>'+esc(d[1])+'</small>'+esc(d[0])+' ↗</div>'+context+'</a>'}).join('')+'</div>';
- $('linked').innerHTML=html||'<p>没有找到匹配的条目。可以试试“乳酸”“受体”或“钙离子”。</p>';
- }
- input.value=location.hash?'':new URLSearchParams(location.search).get('find')||'';
- input.oninput=()=>{history.replaceState(null,'','connections.html'+(input.value.trim()?'?find='+encodeURIComponent(input.value.trim()):''));active=X[0];show()};show();window.scrollTo(0,0);
-}
-const render=document.body.dataset.view==='cell'?cellView:connections;
-render();addEventListener('hashchange',render);
+show();addEventListener('hashchange',show)
 })();
