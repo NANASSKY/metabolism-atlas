@@ -68,13 +68,17 @@ nav button{padding:0 10px}
  background:#fffffffa;border-left:3px solid;border-radius:7px;box-shadow:0 2px 12px #17385324;
  padding:7px 11px;white-space:nowrap;font-size:14px}
 #partHint span{color:#485e73;font-size:13px;margin-left:3px}
+.goHome{flex:none;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;text-decoration:none;color:#e8ffff;min-width:32px;min-height:36px;white-space:nowrap}.goHome:hover{color:#7cebc9}@media(max-width:1220px){.goHome span{display:none}}header a.goHome{min-height:30px}header .goHome span{display:none}
+@media(max-width:850px) and (min-height:501px){header{grid-template-columns:28px 1fr auto auto;column-gap:8px}#home{grid-column:2;grid-row:1}header .goHome{grid-column:1;grid-row:1;min-width:28px}header #search,header nav{grid-column:1/-1}header [data-do=star]{grid-column:3;grid-row:1}header #bio{grid-column:4;grid-row:1}}
+@media(max-width:365px){#home{gap:4px}#home svg{display:none}header{column-gap:4px}}
+@media(min-width:851px) and (max-width:1100px){header{gap:8px;padding-inline:10px}header #search{min-width:100px}}
 </style></head>
 <body>
-<header><button id="home" data-do="home"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#5fe1c0"/><path d="M3 19H10L14 9L19 27L23 14L26 19H33" stroke="#10364a" stroke-width="2.6" stroke-linejoin="round" fill="none"/></svg><span>生理学地图</span></button>
+<header><a class="goHome" href="./" title="返回课程首页" aria-label="返回课程首页"><svg aria-hidden="true" height="19" width="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M3 11L12 3L21 11V21H15V14H9V21H3Z"/></svg><span>首页</span></a><button id="home" data-do="home"><svg width="35" height="35" viewBox="0 0 36 36"><rect width="36" height="36" rx="11" fill="#5fe1c0"/><path d="M3 19H10L14 9L19 27L23 14L26 19H33" stroke="#10364a" stroke-width="2.6" stroke-linejoin="round" fill="none"/></svg><span>生理学地图</span></button>
 <nav><button data-do="map"><i data-i="map"></i>机制地图</button><button data-do="guide"><i data-i="book"></i>逐节精讲</button><button data-do="table"><i data-i="list"></i>考点总表</button><button data-do="test"><i data-i="fit"></i>自测题库</button></nav>
 <div id="search"><i data-i="find"></i><input type="search" id="find" placeholder="搜分题、机制或英文缩写" autocomplete="off" aria-label="搜索全书"><kbd>/</kbd><div id="matches" hidden></div></div>
 <button data-do="star" aria-label="我的收藏"><i data-i="star"></i><span>收藏</span></button>
-<a href="./" id="bio">生化地图<i data-i="back"></i></a></header>
+<a href="biochemistry.html" id="bio">生化地图<i data-i="back"></i></a></header>
 <div class="bar"><select id="chapter" aria-label="选择章节"></select><span id="meta"></span><div id="filters"></div><button data-do="info" aria-label="教材与用法"><i data-i="info"></i><span>教材与用法</span></button></div>
 <main><div id="stage"><div id="canvas"><svg xmlns="http://www.w3.org/2000/svg" id="picture" role="group" aria-label="可拖动缩放的人体生理机制图"></svg></div>
 <div id="partHint" hidden aria-hidden="true"></div><div id="zones" hidden><button data-zone="0">全身</button><button data-zone="1">头颈</button><button data-zone="2">胸腔</button><button data-zone="3">腹盆</button></div><div id="control"><button data-do="minus" aria-label="缩小">−</button><button data-do="fit" title="适应视窗" id="scale">100%</button><button data-do="plus" aria-label="放大">＋</button><button data-do="full" aria-label="全屏查看"><i data-i="fit"></i></button></div><div id="tip"></div></div>
@@ -569,7 +573,7 @@ function renderPlate(k){
 }
 
 const $=x=>document.getElementById(x), all=(s,b=document)=>[...b.querySelectorAll(s)], SVG='http://www.w3.org/2000/svg', site='https://nanassky.github.io/metabolism-atlas/', online=location.protocol.startsWith('http'),mobile=()=>innerWidth<=850&&innerHeight>530;
-if(!online)$('bio').href=site;
+if(!online)$('bio').href=site+'biochemistry.html';
 const paths={map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16',list:'M3 4h18v16H3zM3 9h18M3 14h18M10 4v16',book:'M12 6Q6 2 2 5v15q5-3 10 0 6-3 10 0V5q-4-3-10 1v14',find:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',back:'M5 19L19 5M7 5h12v12',star:'M12 2l3 6.5L22 10l-5 5 1.2 7L12 18.7 5.8 22 7 15l-5-5 7-1.5z',fit:'M3 9V3h6M15 3h6v6M3 15v6h6M15 21h6v-6',info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10v.4',close:'M5 5l14 14m0-14L5 19',share:'M10 6V2L3 9l7 7v-4q7-1 11 8 2-13-11-14z',hide:'M2 12Q12-4 22 12Q12 28 2 12M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',pic:'M2 4H22V20H2ZM2 17L9 10l6 6 3-3 4 4M16 8h1v1h-1Z',left:'M10 5L3 12l7 7M4 12h17',save:'M12 2v13M6 10l6 6 6-6M3 16v5h18v-5'};
 const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>',I=k=>'<i>'+icon(k)+'</i>';
 all('[data-i]').forEach(e=>e.innerHTML=icon(e.dataset.i));
@@ -916,4 +920,4 @@ window.onkeydown=e=>{if(modal.open)return;if(e.key==='Escape'){if(!$('matches').
 window.addEventListener('resize',()=>{if(mode==='map'&&mobile()!==compact)draw()});window.addEventListener('hashchange',deep);deep();
 if(online&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
-</script></body></html>
+</script><script src="bridge.js"></script></body></html>
