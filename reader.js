@@ -25,13 +25,13 @@ const indexRows=units.map((u,i)=>{
  const n=i+offset,points=notes.filter(t=>t.ch===n);
  return {n,title:u.title,href:(isPhys?'physiology.html#guide':base+'#')+n,
  keys:school.normalize([u.title,n?'第'+n+'章':'绪论',n?two(n):'',code==='cell'?lessons[i].join(' '):''].join(' ')),
- points:points.map(t=>({t,key:school.normalize([t.title,...t.tags,...t.pairs.flat()].join(' '))}))}
+ points:points.map(t=>({t,key:school.normalize([t.title,...t.tags,...t.pairs.flat(),Chemistry.searchTerms(t.id)].join(' '))}))}
 });
 const mapRow={n:'map',title:mapName,href:mapUrl,keys:school.normalize(mapName+' 地图 图谱 '+({bio:'代谢地图 生化地图 通路图',phys:'人体细览 人体图 机制地图',cell:'动物细胞 细胞地图 细胞器'}[code])),points:[]};
 indexRows.push(mapRow);
 const foldMap='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16"/></svg>';
 function show(){
- const [chapter,focus]=location.hash.slice(1).split('-'),n=chapter===''?NaN:Number(chapter),i=n-offset;
+ const [chapter,focus]=location.hash.slice(1).split('~')[0].split('-'),n=chapter===''?NaN:Number(chapter),i=n-offset;
  const active=!isPhys&&Number.isInteger(i)&&!!units[i],mapOpen=code==='cell'&&chapter==='map',index=!active&&!mapOpen;
  const here=notes.filter(t=>t.ch===n),unit=units[i];
  document.title=(active?unit.title:mapOpen?mapName:book+'目录')+' · 明日香医典';
@@ -45,9 +45,10 @@ function show(){
    const map=row===mapRow,selected=map?mapOpen:row.n===n&&active;
    const match=term&&!row.keys.includes(term)?row.points.find(p=>p.key.includes(term)):null;
    if(term&&!match&&!row.keys.includes(term))continue;
-   const href=match?match.t.url:row.href;
+   const chemMatch=match&&(Chemistry.byUnit[match.t.id]||[]).find(e=>school.normalize([e.title,...e.terms,...e.keys,'结构式'].join(' ')).includes(term));
+   const href=chemMatch?Chemistry.route(chemMatch,match.t.id):match?match.t.url:row.href;
    const no=map?foldMap:row.n===0?'序':two(row.n);
-   html+='<a class="chapterRow'+(map?' lastMap':'')+'" href="'+href+'"'+(selected?' aria-current="page"':'')+'><b>'+no+'</b><span>'+esc(row.title)+(match?'<small>'+esc(match.t.title)+'</small>':'')+'</span>'+(index?icon('arrow',17):'')+'</a>';
+   html+='<a class="chapterRow'+(map?' lastMap':'')+'" href="'+href+'"'+(selected?' aria-current="page"':'')+'><b>'+no+'</b><span>'+esc(row.title)+(match?'<small>'+esc(chemMatch?chemMatch.title:match.t.title)+'</small>':'')+'</span>'+(index?icon('arrow',17):'')+'</a>';
   }
   if(!html)html='<p class="noChapter">没有匹配的章节或知识点</p>';
   if(term)html+='<a class="conav" href="search.html?q='+encodeURIComponent($('lookup').value)+'">在三科中搜索 '+icon('up',14)+'</a>';
@@ -61,10 +62,12 @@ function show(){
 
  if(active){
  const [en,title,chain,intro]=isBio?[]:lessons[i],examples=unit.questions.filter(q=>!q[4]&&['论述题','案例分析题'].includes(q[0])&&!here.some(t=>t.example?.[0]===q[1]));
- const sectionNav='<div class="sectionNav">'+here.map(t=>'<a href="#'+n+'-'+t.id+'">'+esc(t.title)+'</a>').join('')+'</div>';
- $('lesson').innerHTML='<article class="read"><small>'+(n?'第 '+n+' 章':'绪论')+'　·　'+here.length+' 组讲解</small><h2>'+esc(unit.title)+'</h2>'+
+ const figs=Chemistry.indices(here);
+ const figNav=figs.length?'<div class="rxNav"><strong>结构式</strong>'+figs.map(g=>'<a href="'+g.url+'">'+esc(g.name)+icon('arrow',13)+'</a>').join('')+'</div>':'';
+ const sectionNav='<div class="sectionNav">'+here.map(t=>'<a '+(focus===t.id?'class="isHere" aria-current="location" ':'')+'href="#'+n+'-'+t.id+'">'+esc(t.title)+'</a>').join('')+'</div>';
+ $('lesson').innerHTML='<article class="read"><small>'+(n?'第 '+n+' 章':'生物化学')+'</small><h2>'+esc(unit.title)+'</h2>'+
  (isBio?'':'<h3>'+title+'</h3><p>'+intro+'</p><ol class="chain">'+chain.split('>').map(k=>'<li>'+k+'</li>').join('')+'</ol>'+school.inline(title+' '+intro,code))+
- sectionNav+here.map(school.card).join('')+
+ figNav+sectionNav+here.map(school.card).join('')+
  examples.map(q=>'<h3>'+esc(q[1])+'</h3>'+q[2].map(s=>'<p>'+esc(s)+'</p>').join('')+school.inline(q[1],code)).join('')+
  (isBio?'':'<div class="readref">英文延伸　Molecular Biology of the Cell，第 7 版，第 '+en+' 章相关主题</div>')+
  '<a class="press" href="practice.html#'+code+'?ch='+i+'">练习本章 '+unit.questions.length+' 题'+icon('arrow')+'</a></article><div class="pager"><a href="'+(i>0?'#'+(n-1):base)+'">← '+(i>0?'上一章':'章节目录')+'</a><a href="'+(i<units.length-1?'#'+(n+1):mapUrl)+'">'+(i<units.length-1?'下一章':mapName)+' →</a></div>';
@@ -79,8 +82,18 @@ function show(){
  if((mapOpen||active)&&innerWidth<821&&!$('lookup').value){$('toc').classList.add('short');$('toc').insertAdjacentHTML('afterbegin','<button id="chapNav">'+icon('list')+'全部章节</button>');$('chapNav').onclick=()=>$('toc').classList.remove('short')}
  const highlight=focus&&$('kp'+focus);
  if(highlight)highlight.classList.add('selectedK');
+ if(active){
+  const up=document.createElement('button');
+  up.type='button';up.id='backToLesson';up.hidden=true;up.setAttribute('aria-label','返回本章开头');
+  up.innerHTML='<span aria-hidden="true">↑</span> 章首';
+  up.onclick=()=>{history.replaceState(null,'','#'+n);window.scrollTo(0,0);$('lesson').querySelector('h2').focus({preventScroll:true})};
+  $('lesson').querySelector('h2').tabIndex=-1;
+  main.append(up);
+ }
  if((mapOpen||active)&&innerWidth>=821){let toc=$('toc'),selected=toc.querySelector('[aria-current]');if(selected)toc.scrollTop=selected.offsetTop-toc.offsetTop-toc.clientHeight*.35}
- if(highlight)highlight.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+ if(highlight)(Chemistry.byAnchor(focus)||highlight).scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }
+function syncScroll(){let up=$('backToLesson');if(up)up.hidden=scrollY<innerHeight*.8}
+addEventListener('scroll',syncScroll,{passive:true});
 show();addEventListener('hashchange',show)
 })();

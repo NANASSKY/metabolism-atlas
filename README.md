@@ -33,6 +33,10 @@
 
 [知识搜索](https://nanassky.github.io/metabolism-atlas/search.html?q=ADH)支持中文名称、常用英文缩写、多个关键词和学科筛选。可以只看讲解、图解或习题。复习时，点击具体知识点下的书名和章节，就能切到另一门课的相关段落。例如从[糖原合成](https://nanassky.github.io/metabolism-atlas/biochem-notes.html#7-tb0)跳转到[胰岛素分泌](https://nanassky.github.io/metabolism-atlas/physiology.html#kptp0)与[GLUT4 转位](https://nanassky.github.io/metabolism-atlas/cell.html#12-tc0)。
 
+## 看懂反应中的基团
+
+在[肽键形成](https://nanassky.github.io/metabolism-atlas/biochem-notes.html#1-b1~peptide)中选择羧基、氨基或新键，比较反应前后的原子连接。也可以[对照核糖体上的肽酰基转移](https://nanassky.github.io/metabolism-atlas/biochem-notes.html#16-n11~ribosome)。在[知识搜索中查结构式](https://nanassky.github.io/metabolism-atlas/search.html?q=结构式&type=结构式)，可直接进入相关章节。各图根据讲解目标绘制结构简式或局部结构，图下注明简写和资料出处。
+
 ## 习题中心
 
 - [生物化学与分子生物学](https://nanassky.github.io/metabolism-atlas/practice.html#bio)含绪论及 27 章，共 3000 题。

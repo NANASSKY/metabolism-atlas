@@ -36,11 +36,13 @@ function jump(title){
  return '<a class="moreK" href="search.html?q='+encodeURIComponent(title)+'">搜索「'+safe(title)+'」 ↗</a>'
 }
 function card(t){
+ const chem=window.Chemistry;
+ const inside=chem.render(t.id);
  let fixed=t.related.map(k=>B[k]),title=safe(t.title),pick=choices([...fixed,...find(t.title,t.subj)],t.tags.length?2:3);
  let labs=t.raw?'<div class="studyGrid">'+t.raw.map(r=>'<div><a href="search.html?q='+encodeURIComponent(r[0])+'">'+safe(r[0])+' ↗</a>'+t.axes.slice(1).map((v,i)=>'<p><span>'+safe(v)+'</span>'+safe(r[i+1])+'</p>').join('')+'</div>').join('')+'</div>':t.pairs.map(([a,d])=>{
  let direct=t.tags.length?[]:find(a,t.subj).filter(u=>!pick.includes(u));
- return '<div class="concept"><div class="conceptName">'+(t.tags.length?safe(a):'<a title="查找此概念" href="search.html?q='+encodeURIComponent(a)+'">'+safe(a)+' ↗</a>')+'</div><div class="conceptDesc">'+safe(d)+'</div>'+(direct.length?refs(choices(direct,2),'相关讲解'):'')+'</div>'}).join('');
- return '<div class="knowledge" data-unit="'+t.id+'" id="kp'+t.id+'"><div class="kLabel">'+chapter(t)+'　·　'+safe(t.unit)+'</div><h3>'+title+'</h3>'+labs+
+ return '<div class="concept"><div class="conceptName">'+(t.tags.length?safe(a):'<a title="查找此概念" href="search.html?q='+encodeURIComponent(a)+'">'+safe(a)+' ↗</a>')+'</div><div class="conceptDesc">'+safe(d)+'</div>'+chem.render(t.id,a)+(direct.length?refs(choices(direct,2),'相关讲解'):'')+'</div>'}).join('');
+ return '<div class="knowledge" data-unit="'+t.id+'" id="kp'+t.id+'"><div class="kLabel">'+chapter(t)+'　·　'+safe(t.unit)+'</div><h3>'+title+'</h3>'+labs+inside+
  refs(pick)+(t.example?'<details class="kCase"><summary>想一想　'+safe(t.example[0])+'</summary>'+t.example.slice(1).map(s=>'<p>'+safe(s)+'</p>').join('')+'</details>':'')+
  '<div class="kTools">'+(t.map?'<a href="'+t.map+'">看图 · '+safe(t.mapTitle)+' ↗</a>':'')+(t.quiz?'<a href="'+t.quiz+'">从相关题开始 ↗</a>':'')+(t.tags.length?jump(t.tags[0]):'')+'</div></div>'
 }
@@ -50,13 +52,13 @@ function map(source,path,title,body=''){
  return refs(matches)+(fixed.length?refs([fixed[0]],'本章精讲'):'')+(title&&title.length<30?jump(title):'')
 }
 Object.assign(school,{all,find,refs,card,inline,chapter,map,normalize,physSection:(c,j)=>all.filter(t=>t.subj==='phys'&&t.ch===c&&t.sec===j).map(card).join('')});
-window.studyLinks=(mount,id,text,source,topic)=>{
+window.studyLinks=(mount,id,text,source,topic,stem)=>{
  let unit=B[topic||school.clubs[id]],ch=Number(id.split('-')[1])+(source!=='bio'?1:0);
  let local=all.filter(t=>t.subj===source&&t.ch===ch);
  if(!unit)unit=local.find(t=>t.pairs.some(([name])=>text.includes(name)))||local[0];
  let exact=text.match(/请解释「([^」]+)」/);
  let links=choices([...(unit?.related||[]).map(k=>B[k]),...find(exact?.[1]||text,source)],2);
- mount.innerHTML=(unit?refs([unit],'回到本章'):'')+refs(links)+(exact?jump(exact[1]):'');
+ mount.innerHTML=Chemistry.quiz(text,unit?.id,stem)+(unit?refs([unit],'回到本章'):'')+refs(links)+(exact?jump(exact[1]):'');
 };
 function observe(){
  const net=location.pathname.endsWith('network.html'),plate=location.pathname.endsWith('gallery.html'),pane=document.getElementById(plate?'notes':'side');

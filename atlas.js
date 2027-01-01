@@ -189,7 +189,7 @@ function showQuestion(i,scroll=true){
  }
  $('reveal').innerHTML=icon('book')+(mc?(unlocked?'重新作答':'提交并查看解析'):(unlocked?'收起参考答案':'查看参考答案'));
  if(unlocked){
- window.studyLinks?.($('links'),q.id,[q.q,...q.a].join(' '),c.id,q.meta?.topic);
+ window.studyLinks?.($('links'),q.id,[q.q,...q.a].join(' '),c.id,q.meta?.topic,q.q);
  if($('answer').getBoundingClientRect().top>innerHeight-150)$('reveal').scrollIntoView({block:'start'})
  }else if(mc)document.querySelector('.ask').scrollIntoView({block:'start'})
  }

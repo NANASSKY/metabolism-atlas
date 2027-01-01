@@ -3,11 +3,18 @@ const aliases=['抗利尿激素 血管升压素 加压素 ADH AVP vasopressin','
 const norm=school.normalize,dict=new Map;
 for(let group of aliases){let a=group.split(' ');for(let v of a)dict.set(norm(v),a)}
 let catalog;
-const names={bio:'生化',phys:'生理',cell:'细胞生物学'},typeList=['讲解','图解','习题'];
+const names={bio:'生化',phys:'生理',cell:'细胞生物学'},typeList=['讲解','图解','结构式','习题'];
 function data(){
  if(catalog)return catalog;
  catalog=[];
- function add(a,b,s,k,u,d='',priority=0){catalog.push({a,b,s,k,u,d,f:norm(a),h:norm(d+' '+b),priority})}
+ function add(a,b,s,k,u,d='',priority=0,keywords='',chem=''){catalog.push({a,b,s,k,u,d,f:norm(a),h:norm(d+' '+b+' '+keywords),priority,chem})}
+ for(let e of Chemistry.entries){
+  for(let id of e.units){
+   let t=school.blocks[id];
+   if(!t)continue;
+   add(e.title,names[t.subj]+' · '+school.chapter(t)+' '+t.unit,t.subj,'结构式',Chemistry.route(e,id),e.labels[0]+' → '+e.labels[2],13,'结构式 '+e.terms.join(' ')+' '+e.keys.join(' '),e.id)
+  }
+ }
  for(let t of school.all){
  let label=names[t.subj]+' · '+school.chapter(t)+' '+t.unit;
  if(t.tags.length)add(t.title,label,t.subj,'讲解',t.url,t.pairs[0].join(' ')+' '+t.tags.join(' · '),4);
@@ -66,12 +73,27 @@ function mark(s,words,clip){
  for(let [a,b] of segments){if(a>=end||a<p)continue;h+=esc(s.slice(p,a))+'<mark>'+esc(s.slice(a,b))+'</mark>';p=b}
  return h+esc(s.slice(p,end))+(end<s.length?'…':'')
 }
+function grouped(rows){
+ const out=[],seen=new Map;
+ for(const t of rows){
+  if(!t.chem){out.push(t);continue}
+  if(!seen.has(t.chem)){
+   const item={...t,others:[]};seen.set(t.chem,item);out.push(item)
+  }else seen.get(t.chem).others.push(t)
+ }
+ return out
+}
+function result(t,words){
+ const card='<a href="'+esc(t.u)+'" class="hit '+t.s+'"><div class="hitLabel"><b>'+t.k+'</b> '+mark(t.b,words)+'</div><h2>'+mark(t.a,words)+' ↗</h2>'+(t.d?'<p>'+mark(t.d,words,true)+'</p>':'')+'</a>';
+ if(!t.others?.length)return card;
+ return '<div class="rxResult">'+card+'<div class="rxLocation">也见于 '+t.others.map(r=>'<a href="'+esc(r.u)+'" title="'+esc(r.b)+'">'+esc(r.b.split('章')[0])+'章 ↗</a>').join('')+'</div></div>'
+}
 function launch(){
  let state=new URLSearchParams(location.search),q=(state.get('q')||'').slice(0,100),s=state.get('s')||'',k=state.get('type')||'',size=18;
  if(!Object.keys(names).includes(s))s='';if(!typeList.includes(k))k='';
- main.innerHTML='<div class="findPage"><div class="searchIntro"><h1>知识搜索</h1><p>按关键词找三本书里的讲解、配图和首轮习题。</p></div><form id="lookupForm">'+icon('search',24)+'<input id="words" type="search" aria-label="关键词" maxlength="100" autocomplete="off" placeholder="试试 ADH，或输入多个词，如 肾脏 水"><button class="press">搜索</button></form><div id="found"></div></div>';
+ main.innerHTML='<div class="findPage"><div class="searchIntro"><h1>知识搜索</h1><p>按名称或基团查结构式，也可以查讲解、图解和习题。</p></div><form id="lookupForm">'+icon('search',24)+'<input id="words" type="search" aria-label="关键词" maxlength="100" autocomplete="off" placeholder="试试 ADH，或输入多个词，如 肾脏 水"><button class="press">搜索</button></form><div id="found"></div></div>';
  const input=$('words'),box=$('found');input.value=q;
- const tips=['胰岛素','ADH','心动周期','三羧酸循环','线粒体','细胞周期','糖酵解','血红蛋白','突触','肾小球滤过率','膜电位','细胞凋亡'];
+ const tips=['肽键','结构式','胰岛素','ADH','心动周期','三羧酸循环','线粒体','细胞周期','糖酵解','血红蛋白','突触','肾小球滤过率','膜电位','细胞凋亡'];
  const chips=items=>items.map(t=>'<button data-word="'+esc(t)+'">'+esc(t)+'</button>').join('');
  const recent=()=>{let r=get('recent');return Array.isArray(r)?r.filter(t=>typeof t==='string').slice(0,6):[]};
  function remember(){if(q&&query(q).length)set('recent',[q,...recent().filter(t=>t!==q)].slice(0,6))}
@@ -80,12 +102,12 @@ function launch(){
  history.replaceState(null,'','search.html'+(params.size?'?'+params:''));
  document.title=(q?q+' · ':'')+'知识搜索 · 明日香医典';
  if(!q){box.innerHTML='<div class="examples">'+(recent().length?'<h2>最近搜索 <button data-reset="1">清空</button></h2>'+chips(recent()):'')+'<h2>试试这些知识点</h2>'+chips(tips)+'<p>中英文缩写和常用别名都可以搜索。用空格分隔多个关键词，可以缩小范围。</p></div>';return}
- let results=query(q),selected=results.filter(t=>(!s||t.s===s)&&(!k||t.k===k));
+ let results=query(q),selected=grouped(results.filter(t=>(!s||t.s===s)&&(!k||t.k===k)));
  let termsList=terms(q),words=termsList.flat();
  const others=[...new Set(q.split(/\s+/).flatMap(t=>(dict.get(norm(t))||[]).filter(x=>norm(x)!==norm(t))))];
- const tabs=(field,source,value,options)=>Object.entries(options).map(([v,label])=>'<button data-'+field+'="'+esc(v)+'" aria-pressed="'+(value===v)+'">'+label+' <small>'+(v?source.filter(t=>t[field]===v).length:source.length)+'</small></button>').join('');
- box.innerHTML=(others.length?'<div class="altWords">同时检索　'+others.map(esc).join(' · ')+'</div>':'')+'<div class="refine">'+tabs('s',results.filter(t=>!k||t.k===k),s,{'':'全部学科',...names})+'</div><div class="refine types">'+tabs('k',results.filter(t=>!s||t.s===s),k,{'':'全部内容',讲解:'讲解',图解:'图解',习题:'习题'})+'</div><div class="hitSummary" role="status"><span>找到 '+selected.length+' 条结果</span><button id="copyLink">复制搜索链接 ↗</button></div>'+
- (selected.length?selected.slice(0,size).map(t=>'<a href="'+esc(t.u)+'" class="hit '+t.s+'"><div class="hitLabel"><b>'+t.k+'</b> '+mark(t.b,words)+'</div><h2>'+mark(t.a,words)+' ↗</h2>'+(t.d?'<p>'+mark(t.d,words,true)+'</p>':'')+'</a>').join('')+(selected.length>size?'<button class="moreHits" data-next="1">继续查看　'+size+' / '+selected.length+'</button>':''):'<div class="examples"><h2>没有匹配结果</h2>'+(s||k?'<button data-all="1">清除筛选条件</button>':'<p>试试缩短关键词，或换成中文名称。</p>'+chips(tips.slice(0,6)))+'</div>');
+ const tabs=(field,source,value,options)=>Object.entries(options).map(([v,label])=>'<button data-'+field+'="'+esc(v)+'" aria-pressed="'+(value===v)+'">'+label+' <small>'+grouped(v?source.filter(t=>t[field]===v):source).length+'</small></button>').join('');
+ box.innerHTML=(others.length?'<div class="altWords">同时检索　'+others.map(esc).join(' · ')+'</div>':'')+'<div class="refine">'+tabs('s',results.filter(t=>!k||t.k===k),s,{'':'全部学科',...names})+'</div><div class="refine types">'+tabs('k',results.filter(t=>!s||t.s===s),k,{'':'全部内容',讲解:'讲解',图解:'图解',结构式:'结构式',习题:'习题'})+'</div><div class="hitSummary" role="status"><span>找到 '+selected.length+' 条结果</span><button id="copyLink">复制搜索链接 ↗</button></div>'+
+ (selected.length?selected.slice(0,size).map(t=>result(t,words)).join('')+(selected.length>size?'<button class="moreHits" data-next="1">继续查看　'+size+' / '+selected.length+'</button>':''):'<div class="examples"><h2>没有匹配结果</h2>'+(s||k?'<button data-all="1">清除筛选条件</button>':'<p>试试缩短关键词，或换成中文名称。</p>'+chips(tips.slice(0,6)))+'</div>');
  $('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('已复制搜索链接')}catch{prompt('复制搜索链接',location.href)}};
  }
  let timer;
@@ -94,7 +116,7 @@ function launch(){
  input.oncompositionend=update;input.onsearch=update;
  $('lookupForm').onsubmit=e=>{e.preventDefault();update();remember();input.blur()};
  box.onclick=e=>{
- if(e.target.closest('a.hit')){remember();return}
+ if(e.target.closest('a.hit,.rxLocation a')){remember();return}
  let d=e.target.closest('button')?.dataset;if(!d)return;size=d.next?size+18:18;
  if('s'in d)s=d.s;if('k'in d)k=d.k;
  if(d.all)s=k='';if(d.reset)set('recent',[]);
