@@ -1,6 +1,7 @@
 (()=>{
 const aliases=['抗利尿激素 血管升压素 加压素 ADH AVP vasopressin','胰岛素 insulin','胰高血糖素 glucagon','糖酵解 glycolysis','三羧酸循环 柠檬酸循环 TCA Krebs','糖异生 gluconeogenesis','磷酸戊糖途径 戊糖磷酸途径 PPP','磷酸果糖激酶 PFK1 PFK-1','肌质网 sarcoplasmicreticulum','血红蛋白 Hb hemoglobin','血红素 heme','碳酸氢根 碳酸氢盐 HCO3','二氧化碳 CO2','钙离子 Ca2+ Ca²⁺','钠钾泵 Na+/K+-ATP酶 钠泵','线粒体 mitochondria mitochondrion','细胞膜 质膜 plasmamembrane','高尔基复合体 高尔基体 Golgi','内质网 ER endoplasmicreticulum','溶酶体 lysosome','细胞凋亡 apoptosis','神经肌肉接头 神经骨骼肌接头 NMJ','肾小球滤过率 GFR','肾素血管紧张素醛固酮 RAAS','心输出量 心排出量 cardiacoutput','动作电位 actionpotential','兴奋性突触后电位 EPSP','抑制性突触后电位 IPSP','三磷酸腺苷 ATP 腺苷三磷酸','一氧化氮 NO','环磷酸腺苷 cAMP 环腺苷酸','环磷酸鸟苷 cGMP','细胞周期 cellcycle','细胞骨架 cytoskeleton','乙酰胆碱 ACh','去甲肾上腺素 去甲肾上腺素能 norepinephrine','葡萄糖转运体4 GLUT4','脱氧核糖核酸 DNA','核糖核酸 RNA','转录 transcription','翻译 translation','生长激素 GH','甲状旁腺激素 PTH','抗利尿激素受体 V2受体'];
-const norm=school.normalize,dict=new Map;
+const norm=s=>school.normalize(s).replaceAll('−',''),dict=new Map;
+const groupIndex=new Map(Chemistry.entries.map(e=>[e.id,e.sites.map(names=>names.map(norm))]));
 for(let group of aliases){let a=group.split(' ');for(let v of a)dict.set(norm(v),a)}
 let catalog;
 const names={bio:'生化',phys:'生理',cell:'细胞生物学'},typeList=['讲解','图解','结构式','习题'];
@@ -46,17 +47,23 @@ function query(q){
  if(lastQ===q)return cached;
  let ranked=[];
  next:for(let row of data()){
- let n=0;
+ let n=0,part=0,priority=0;
+ const sites=groupIndex.get(row.chem);
  for(let list of tokens){
  let score=0;
  for(let i=0;i<list.length;i++){
  let w=list[i];if(!w)continue;
- const v=row.f===w?110:hit(row.f,w)?row.f.startsWith(w)?75:63:hit(row.h,w)?24:0;
+ const pos=sites?sites.findIndex(keys=>keys.includes(w)):-1;
+ if(pos>=0){
+  const weight=/^[a-z0-9]/.test(w)?3:/基|羟|羰/.test(w)?2:1;
+  if(weight>priority){part=pos+1;priority=weight}
+ }
+ const v=pos>=0?94:row.f===w?110:hit(row.f,w)?row.f.startsWith(w)?75:63:hit(row.h,w)?24:0;
  if(v)score=Math.max(score,v-(i?6:0));
  }
  if(!score)continue next;n+=score
  }
- ranked.push([row,n+row.priority]);
+ ranked.push([part?{...row,u:row.u+'~'+part,part}:row,n+row.priority]);
  }
  lastQ=q;cached=ranked.sort((a,b)=>b[1]-a[1]||a[0].a.length-b[0].a.length).map(a=>a[0]);return cached;
 }
@@ -84,16 +91,17 @@ function grouped(rows){
  return out
 }
 function result(t,words){
- const card='<a href="'+esc(t.u)+'" class="hit '+t.s+'"><div class="hitLabel"><b>'+t.k+'</b> '+mark(t.b,words)+'</div><h2>'+mark(t.a,words)+' ↗</h2>'+(t.d?'<p>'+mark(t.d,words,true)+'</p>':'')+'</a>';
+ const note=t.part?'<span class="rxMatch">'+esc(Chemistry.entries.find(e=>e.id===t.chem).keys[t.part-1])+'</span>':'';
+ const card='<a href="'+esc(t.u)+'" class="hit '+t.s+'"><div class="hitLabel"><b>'+t.k+'</b> '+mark(t.b,words)+note+'</div><h2>'+mark(t.a,words)+' ↗</h2>'+(t.d?'<p>'+mark(t.d,words,true)+'</p>':'')+'</a>';
  if(!t.others?.length)return card;
  return '<div class="rxResult">'+card+'<div class="rxLocation">也见于 '+t.others.map(r=>'<a href="'+esc(r.u)+'" title="'+esc(r.b)+'">'+esc(r.b.split('章')[0])+'章 ↗</a>').join('')+'</div></div>'
 }
 function launch(){
  let state=new URLSearchParams(location.search),q=(state.get('q')||'').slice(0,100),s=state.get('s')||'',k=state.get('type')||'',size=18;
  if(!Object.keys(names).includes(s))s='';if(!typeList.includes(k))k='';
- main.innerHTML='<div class="findPage"><div class="searchIntro"><h1>知识搜索</h1><p>按名称或基团查结构式，也可以查讲解、图解和习题。</p></div><form id="lookupForm">'+icon('search',24)+'<input id="words" type="search" aria-label="关键词" maxlength="100" autocomplete="off" placeholder="试试 ADH，或输入多个词，如 肾脏 水"><button class="press">搜索</button></form><div id="found"></div></div>';
+ main.innerHTML='<div class="findPage"><div class="searchIntro"><h1>知识搜索</h1><p>输入物质名称、基团或结构简式，查找讲解、图解和习题。</p></div><form id="lookupForm">'+icon('search',24)+'<input id="words" type="search" aria-label="关键词" maxlength="100" autocomplete="off" placeholder="试试 ADH，或输入多个词，如 肾脏 水"><button class="press">搜索</button></form><div id="found"></div></div>';
  const input=$('words'),box=$('found');input.value=q;
- const tips=['肽键','结构式','胰岛素','ADH','心动周期','三羧酸循环','线粒体','细胞周期','糖酵解','血红蛋白','突触','肾小球滤过率','膜电位','细胞凋亡'];
+ const tips=['肽键','结构式','—COOH','—NH₂','—SH','胰岛素','ADH','心动周期','三羧酸循环','线粒体','细胞周期','糖酵解','血红蛋白','突触','肾小球滤过率','膜电位','细胞凋亡'];
  const chips=items=>items.map(t=>'<button data-word="'+esc(t)+'">'+esc(t)+'</button>').join('');
  const recent=()=>{let r=get('recent');return Array.isArray(r)?r.filter(t=>typeof t==='string').slice(0,6):[]};
  function remember(){if(q&&query(q).length)set('recent',[q,...recent().filter(t=>t!==q)].slice(0,6))}

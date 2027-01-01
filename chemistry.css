@@ -150,3 +150,5 @@ body[data-view] #lesson .read h2:focus{outline:none}
  .rxZoom .rxCard .rxTool[data-rx=fit]{display:flex}
  .rxZoom .rxFit .rxPlot{min-width:0}
 }
+
+.hitLabel .rxMatch{display:inline-block;margin:2px 0 2px 7px;border-radius:5px;padding:2px 6px;color:#50358b;background:#f1eaff;font-weight:600}

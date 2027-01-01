@@ -831,7 +831,7 @@ function deep(){
    if(node){
     node.classList.add('selectedK');
     const fig=[...node.querySelectorAll('.rxCard')].find(el=>el.dataset.chem===target.split('~')[1]);
-    focusID=node.id;history.replaceState(null,'','#'+focusID+(fig?'~'+fig.dataset.chem:''));
+    focusID=node.id;history.replaceState(null,'','#'+focusID+(fig?'~'+fig.dataset.chem+Chemistry.selectPart(fig,target.split('~')[2]):''));
     const align=()=>{if(node.isConnected&&focusID===node.id)paper.scrollTop+=(fig||node).getBoundingClientRect().top-paper.getBoundingClientRect().top-8};
     requestAnimationFrame(align);
     if(document.readyState!=='complete')window.addEventListener('load',()=>requestAnimationFrame(align),{once:true});

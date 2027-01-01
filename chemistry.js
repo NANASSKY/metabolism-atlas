@@ -161,7 +161,7 @@ const citations={
  histone:['表观遗传与代谢','585707'],
  dna:['DNA 聚合酶的催化机制','https://pmc.ncbi.nlm.nih.gov/articles/PMC4979536/'],
  glycolysis:['糖酵解','482303'],lactate:['无氧糖酵解','546695'],
- nitrogen:['氮代谢','2412'],alt:['丙氨酸氨基转移酶','https://www.ncbi.nlm.nih.gov/mesh/68000410'],
+ nitrogen:['谷氨酰胺和谷氨酸的人体代谢','https://pmc.ncbi.nlm.nih.gov/articles/PMC5945979/'],alt:['丙氨酸氨基转移酶','https://www.ncbi.nlm.nih.gov/mesh/68000410'],
  gaba:['神经科学 · GABA 和甘氨酸','11084'],energy:['细胞的分子生物学 · 催化与能量利用','26838'],
  fat:['脂肪酸氧化','556002'],ketone:['酮体代谢与酮症酸中毒','534848'],lipid:['脂解','560564'],
  ach:['神经科学 · 乙酰胆碱','11143'],buffer:['二氧化碳运输','532988'],alcohol:['乙醇的代谢','7116'],
@@ -260,7 +260,41 @@ function svg(e){
 }
 
 const route=(e,uid=e.units[0])=>school.blocks[uid].url+'~'+e.id;
-const pickId=()=>location.hash.split('~')[1];
+// Only map names or structural fragments to sites actually discussed in each figure.
+// Use separate aliases for neutral and ionized forms.
+const aliases={
+ peptide:['羧基 COOH 羰基碳 C=O','氨基 NH2 H2N','肽键 酰胺键 CONH'],
+ ribosome:['酯键 羰基碳 C=O','氨基 NH2 H2N α氨基','肽键 CONH'],
+ disulfide:['巯基 SH 硫醇','HS','二硫键 S—S'],
+ phosphorylation:['羟基 OH 丝氨酸羟基','γ磷酸','磷酸酯键'],
+ acetylation:['氨基 NH2','CH3CO 乙酰基','酰胺键 CONH'],
+ dna:['羟基 3′OH 3’OH 3\'OH OH','α磷酸','磷酸二酯键'],
+ glucose:['羟基 OH C6羟基','γ磷酸','磷酸酯键'],
+ lactate:['酮羰基 羰基 C=O','羟基 OH','羧酸根 COO⁻'],
+ alanine:['氨基 NH3⁺','羰基 C=O','碳骨架'],
+ glutamine:['羧基 羧酸根 COO⁻','酰胺基 CONH2','氨基 NH3⁺'],
+ gaba:['羧基 羧酸根 COO⁻','γ羧基','氨基 NH3⁺'],
+ thioester:['巯基 SH HSCoA','CH3CO','硫酯键 COSCoA'],
+ beta:['羟基 OH 酮羰基','α碳','羰基 C=O 硫酯键'],
+ ketone:['羟基 OH','羰基 C=O','羧酸根 COO⁻'],
+ ester:['酰基','羟基 OH','酯键'],
+ ach:['乙酰基 CH3CO','季铵基','酯键'],
+ buffer:['CO2','水合','HCO3⁻'],
+ alcohol:['羟基 OH CH2OH','醛基 CHO','甲基 CH3'],
+ glycogen:['糖基','羟基 OH','α1,4糖苷键 糖苷键'],
+ hydrolysis:['羧基 COOH','氨基 NH2 H2N','肽键 CONH'],
+ fumarate:['双键 C=C','羟基 OH','邻位碳'],
+ glycine:['羧基 COOH 羧酸根 COO⁻','氨基 NH3⁺','α碳'],
+ cholesterol:['羟基 OH','酰基','酯键']
+};
+for(const e of Object.values(registry)){
+ e.sites=e.keys.map((k,i)=>[k,...aliases[e.id][i].split(' ')]);
+}
+function selectPart(card,part){
+ if(!card||!['1','2','3'].includes(part))return '';
+ toggle(card,part);
+ return '~'+part
+}
 const peers={peptide:'ribosome',ribosome:'peptide',disulfide:'peptide',hydrolysis:'peptide',alanine:'lactate',lactate:'alanine',gaba:'glutamine',glutamine:'gaba',glycine:'peptide',ester:'thioester',thioester:'ester',acetylation:'phosphorylation',phosphorylation:'acetylation',glucose:'glycogen',glycogen:'glucose',beta:'ketone',ketone:'beta'};
 function section(e,big=false,selected=0){
  const [source,ref]=citations[e.source],href=ref.startsWith('https:')?ref:'https://www.ncbi.nlm.nih.gov/books/NBK'+ref+'/';
@@ -337,9 +371,12 @@ function render(uid,concept=''){
  return (byUnit[uid]||[]).filter(e=>(e.under?.[uid]||'')===concept).map(e=>section(e)).join('')
 }
 function byAnchor(uid){
- const key=pickId();return key&&byUnit[uid]?.some(e=>e.id===key)?document.querySelector('#kp'+uid+' .rxCard[data-chem="'+key+'"]'):null
+ const [,key,part]=location.hash.split('~');
+ const card=key&&byUnit[uid]?.some(e=>e.id===key)?document.querySelector('#kp'+uid+' .rxCard[data-chem="'+key+'"]'):null;
+ selectPart(card,part);
+ return card
 }
-function searchTerms(uid){return (byUnit[uid]||[]).map(e=>e.title+' '+e.terms.join(' ')+' 结构式 '+e.keys.join(' ')).join(' ')}
+function searchTerms(uid){return (byUnit[uid]||[]).map(e=>e.title+' '+e.terms.join(' ')+' 结构式 '+e.sites.flat().join(' ')).join(' ')}
 function indices(list){
  return list.flatMap(t=>(byUnit[t.id]||[]).map(e=>({name:e.terms[0],url:route(e,t.id),unit:t.id})))
 }
@@ -391,6 +428,6 @@ registry.peptide.start=3;
 registry.phosphorylation.start=1;
 registry.acetylation.start=1;
 for(const k of ['lactate','ketone','beta','glycine','gaba','glutamine','alcohol','fumarate'])registry[k].start=1;
-window.Chemistry={entries:Object.values(registry),byUnit,render,byAnchor,indices,searchTerms,quiz,route,steps,tool,
+window.Chemistry={entries:Object.values(registry),byUnit,render,byAnchor,selectPart,indices,searchTerms,quiz,route,steps,tool,
  step:(m,l)=>tool(steps[m+'.'+l]),substance:n=>tool(byTerm[n.trim()]),section};
 })();
