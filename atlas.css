@@ -242,3 +242,39 @@ body[data-view=home] .course{justify-content:center;gap:clamp(24px,2.6vw,36px);m
 body[data-view=home] .course h2{margin:0}
 body[data-view=home] .courseActions{margin:0;padding-top:0}
 @media(max-width:770px){body[data-view=home] .course{min-height:clamp(148px,40vw,210px);gap:clamp(18px,5.4vw,26px)}}
+
+/* Keep one set of paging controls within the question, including long explanations. */
+.drill #paper {--pad-x:32px;--pad-y:28px;--pager-gap:max(10px,env(safe-area-inset-bottom,0px));padding:var(--pad-y) var(--pad-x) 0}
+.drill .pager{
+ position:sticky;bottom:0;z-index:3;isolation:isolate;
+ margin:22px calc(-1 * var(--pad-x)) 0;
+ padding:10px var(--pad-x) var(--pager-gap);
+ border-radius:0 0 18px 18px;border-color:#eadfd8;
+ background:#fff;box-shadow:0 -8px 14px -11px #39282032
+}
+.drill .pager button{min-height:44px;font-size:14px;white-space:nowrap;touch-action:manipulation}
+.drill .pager #next{
+ border:1px solid #b4261f;border-radius:12px;background:#b4261f;color:#fff;
+ font-size:15px;font-weight:650;padding:9px 18px;gap:10px;box-shadow:0 3px 8px #a225161a
+}
+.drill .pager #next svg{width:19px;height:19px}
+.drill .pager #next:disabled{background:#f3efed;border-color:#eee7e2;color:#766f69;box-shadow:none;opacity:1}
+@media(hover:hover){.drill .pager #next:not(:disabled):hover{background:#9e1e19;border-color:#9e1e19}}
+.drill .pager #next:not(:disabled):active{background:#831713;box-shadow:none}
+.drill #paper :is(button,textarea,a){scroll-margin-bottom:calc(63px + var(--pager-gap))}
+body:has(.drill .pager) #toast{bottom:calc(78px + env(safe-area-inset-bottom,0px));pointer-events:none}
+@media(max-width:1080px){.drill #paper{--pad-x:22px;--pad-y:22px}}
+@media(max-width:520px){.drill #paper{--pad-x:18px;--pad-y:18px}.drill .pager{margin-top:18px}}
+@media(max-width:370px){.drill .pager{padding-inline:10px}.drill .pager #next{gap:5px;padding:8px 12px}.drill .pager button{font-size:13px}}
+@media(max-width:520px){
+ .drill #paper{--pad-y:14px}
+ .drill .ask{margin:12px 0}
+ .drill .questionNo{margin-bottom:6px}
+ .drill .choices{gap:7px}
+ .drill #reveal,.drill #solve{min-height:44px;vertical-align:middle;margin-top:12px}
+ .drill #reveal{display:inline-flex;padding-block:9px}
+ .drill .pager{padding-top:8px}
+}
+@media(max-height:500px){.drill #draft:focus~.pager{position:static}}
+@media print{.drill .pager{display:none}}
+
